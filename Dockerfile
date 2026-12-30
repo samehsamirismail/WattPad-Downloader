@@ -29,7 +29,7 @@ WORKDIR /app/apps/worker
 USER pwuser
 CMD ["node", "--conditions=react-server", "src/main.ts"]
 
-FROM postgres:17-trixie AS ops
+FROM postgres:19-trixie AS ops
 RUN apt-get update && apt-get install --yes --no-install-recommends age awscli ca-certificates curl jq && rm -rf /var/lib/apt/lists/*
 ENV SUPABASE_TELEMETRY_DISABLED=1
 COPY apps/ops/common.sh /ops/
