@@ -1,0 +1,19 @@
+{
+  "name": "worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=../../.env --env-file=../../.env.worker --conditions=react-server src/main.ts",
+    "start": "node --env-file-if-exists=../../.env --env-file-if-exists=../../.env.worker --conditions=react-server src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@app/core": "workspace:*",
+    "@app/shared": "workspace:*",
+    "@fontsource/literata": "6.0.2",
+    "@fontsource/noto-naskh-arabic": "6.0.0",
+    "fflate": "0.8.4",
+    "mammoth": "1.13.1",
+    "playwright-core": "1.66.1"
+  }
+}

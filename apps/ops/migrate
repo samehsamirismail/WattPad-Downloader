@@ -1,0 +1,6 @@
+#!/bin/bash
+# Runs the migrations that this version adds. A failure stops the release.
+. /ops/common.sh
+connect
+cd /ops
+exec supabase db push --remote="$DATABASE_OWNER_URL" --yes

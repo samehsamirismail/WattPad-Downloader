@@ -1,0 +1,77 @@
+name: CI
+on:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm check:public
+      - run: pnpm audit --audit-level high
+      - name: No public environment variable
+        run: "! git grep -n NEXT_PUBLIC_ -- apps packages"
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Scan the whole history
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner
+
+  files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:files
+        env: { CHROMIUM_SANDBOX: 'off' } # this runner does not allow it
+
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env: { CHROMIUM_SANDBOX: 'off' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run setup
+      - run: pnpm build && pnpm check:bundle
+      - name: Start the site and the worker
+        run: |
+          pnpm start > app.log 2>&1 &
+          timeout 60 bash -c 'until curl -fs localhost:3000/api/health; do sleep 1; done'
+      - run: pnpm test:db
+      - run: pnpm test:api
+      - run: pnpm test:e2e
+      - name: No text from users in the logs
+        run: "! grep -i zebrafish app.log"
+      - if: failure()
+        run: tail -n 200 app.log

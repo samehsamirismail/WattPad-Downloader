@@ -1,0 +1,33 @@
+#!/bin/bash
+# Nightly: encrypts a dump of the app and auth schemas and stores it in S3 (ARCHITECTURE 17.3).
+# Only the holder of the private key can read it. The bucket deletes objects after 30 days.
+. /ops/common.sh
+
+alert() {
+  echo '{"event":"error","action":"backup"}'
+  need APP_ENV OWNER_ALERT_EMAIL
+  if [ "$APP_ENV" = local ]; then exit 1; fi
+  need RESEND_API_KEY MAIL_FROM
+  jq -n --arg from "$MAIL_FROM" --arg to "$OWNER_ALERT_EMAIL" --arg env "$APP_ENV" \
+    '{from: $from, to: [$to], subject: "Backup failed", text: "The nightly backup of \($env) failed. See the log of the ops service."}' |
+    curl --fail --silent --show-error --max-time 20 -H "Authorization: Bearer $RESEND_API_KEY" -H 'Content-Type: application/json' --data-binary @- https://api.resend.com/emails > /dev/null
+}
+trap alert ERR
+
+connect
+s3_login
+need BACKUP_PUBLIC_KEY
+name="$(date -u +%Y-%m-%dT%H%M%SZ)"
+
+pg_dump "$DATABASE_OWNER_URL" --format=custom --schema=app --schema=auth |
+  age --recipient "$BACKUP_PUBLIC_KEY" |
+  aws s3 cp --only-show-errors - "s3://$BACKUP_BUCKET/database/$name.dump.age"
+
+# Deletions of the past 30 days, to run again after a restore (ARCHITECTURE 14.3).
+# shortcut: a deletion made after the last nightly run is missing here; run this more often if that gap matters.
+psql "$DATABASE_OWNER_URL" --no-psqlrc --tuples-only --no-align -v ON_ERROR_STOP=1 -c 'select user_id from app.deleted_users order by 1' |
+  aws s3 cp --only-show-errors - "s3://$BACKUP_BUCKET/deleted-users/$name.txt"
+
+size="$(aws s3api head-object --bucket "$BACKUP_BUCKET" --key "database/$name.dump.age" --query ContentLength --output text)"
+[ "$size" -gt 10000 ]
+echo "{\"event\":\"backup\",\"name\":\"$name\",\"bytes\":$size}"

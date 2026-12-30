@@ -1,0 +1,52 @@
+{
+  "name": "story-converter",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-local.ts",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:types": "kysely-codegen --url postgresql://postgres:postgres@127.0.0.1:54322/postgres --dialect postgres --default-schema app --include-pattern 'app.*' --out-file packages/core/src/db/types.ts",
+    "tokens": "node scripts/build-tokens.ts",
+    "dev": "pnpm --parallel --filter web --filter worker dev",
+    "build": "pnpm --filter web build",
+    "start": "pnpm --parallel --filter web --filter worker start",
+    "demo": "node --env-file=.env --conditions=react-server scripts/demo-data.ts",
+    "typecheck": "pnpm -r --parallel typecheck && tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run --project unit",
+    "test:db": "vitest run --project db",
+    "test:api": "vitest run --project api",
+    "test:files": "vitest run --project files",
+    "test:e2e": "playwright test --trace off",
+    "test:load": "node --env-file=.env --conditions=react-server tests/load/twenty-conversions.ts",
+    "check:public": "node scripts/check-public-files.ts",
+    "check:bundle": "node scripts/check-bundle.ts",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@app/core": "workspace:*",
+    "@app/shared": "workspace:*",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "epubcheck-static": "4.0.0-v5.3.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "fflate": "0.8.4",
+    "kysely": "0.29.10",
+    "kysely-codegen": "0.20.0",
+    "pdfjs-dist": "6.5.438",
+    "pg": "8.23.1",
+    "supabase": "3.8.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}

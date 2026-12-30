@@ -1,0 +1,2 @@
+.or { display: flex; align-items: center; gap: var(--space-3); color: var(--color-ink-soft); }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--color-line); }

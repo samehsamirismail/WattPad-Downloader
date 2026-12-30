@@ -1,0 +1,102 @@
+{
+  // Settings for the LOCAL Supabase only. Hosted projects get theirs from
+  // scripts/apply-hosted-settings.ts, so keep the two files in step.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "wattpad-downloader",
+
+  // The Data API stays off: only our own server reaches the database.
+  "api": { "enabled": false, "port": 54321 },
+
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+  },
+
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false, "port": 54323 },
+  "analytics": { "enabled": false, "port": 54327 },
+  "edge_runtime": { "enabled": false },
+
+  // Mailpit: http://127.0.0.1:54324 shows every email and test text message.
+  "local_smtp": { "enabled": true, "port": 54324 },
+
+  "storage": {
+    "enabled": true,
+    "file_size_limit": "50MiB",
+    "buckets": { "private": { "public": false } }
+  },
+
+  "auth": {
+    "enabled": true,
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://localhost:3000/api/v1/auth/oauth/callback?provider=*"],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "refresh_token_reuse_interval": 10,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "enable_manual_linking": true,
+    "minimum_password_length": 15,
+
+    // Our API applies the limits in PRD 13.1. These only need to stay out of its way.
+    "rate_limit": {
+      "email_sent": 1000,
+      "sms_sent": 1000,
+      "token_refresh": 1000,
+      "sign_in_sign_ups": 1000,
+      "token_verifications": 1000
+    },
+
+    "email": {
+      "enabled": true,
+      "double_confirm_changes": false,
+      "enable_confirmations": true,
+      "secure_password_change": false,
+      "max_frequency": "1s",
+      "otp_length": 6,
+      "otp_expiry": 600,
+      "template": {
+        "confirmation": { "subject": "Your code", "content_path": "./supabase/templates/code.html" },
+        "recovery": { "subject": "Your password reset code", "content_path": "./supabase/templates/code.html" },
+        "magic_link": { "subject": "Your code", "content_path": "./supabase/templates/code.html" },
+        "email_change": { "subject": "Your code", "content_path": "./supabase/templates/code.html" }
+      }
+    },
+
+    "sms": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "template": "Your code is {{ .Code }}",
+      "max_frequency": "1s",
+      // Never used. Supabase needs a provider switched on before it calls the hook below.
+      "twilio": { "enabled": true, "account_sid": "unused", "message_service_sid": "unused", "auth_token": "unused" }
+    },
+    "hook": {
+      "send_sms": {
+        "enabled": true,
+        "uri": "http://host.docker.internal:3000/api/hooks/send-sms",
+        "secrets": "v1,whsec_bG9jYWwtb25seS1ub3QtYS1yZWFsLXNlY3JldC0wMDAw"
+      }
+    },
+
+    "mfa": {
+      "max_enrolled_factors": 10,
+      "totp": { "enroll_enabled": true, "verify_enabled": true }
+    },
+
+    // Points at the pretend Facebook in tests/support/fake-facebook.ts, never at Meta.
+    "external": {
+      "facebook": {
+        "enabled": true,
+        "client_id": "local",
+        "secret": "local",
+        "redirect_uri": "http://127.0.0.1:54321/auth/v1/callback",
+        "url": "http://host.docker.internal:54330",
+        "email_optional": true
+      }
+    }
+  }
+}
