@@ -1,5 +1,5 @@
 # Three images from one file: docker build --target web|worker|ops .
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1 CI=1
 RUN npm install --global pnpm@12.31.0
 WORKDIR /app
