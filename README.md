@@ -6,16 +6,20 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 
 ## What works today
 
-- Accounts with email and a password, Facebook and Apple sign-in, active session list, and account deletion
+- Accounts with email and a password, a list of active sessions, a copy of your data, and account deletion
 - Stories with a cover, up to 200 chapters and 500,000 words
 - Chapters by pasting, or from a DOCX, TXT or HTML file that is split into chapters for review
 - An editor that saves by itself, keeps text through a lost connection, and asks what to do when two devices changed the same chapter
 - EPUB files that pass EPUBCheck, and PDF files in A4 or A5 with page numbers and bookmarks
 - Copyright reports, and admin pages to review them, block stories and suspend users
 
-Text message sign-in is built but switched off, because no SMS provider has been chosen. The mobile apps are not built yet.
+## What is still open
 
-The product name on screen ("Story to Book") is a placeholder. The terms and privacy pages are drafts that need legal review.
+- The website is not online yet. It runs on your own computer, and the hosting steps in [SETUP.md](SETUP.md) have not been tried with real accounts.
+- Facebook and Apple sign-in are built but need developer accounts. Facebook was tested against a stand-in, and Apple has not been tested.
+- Text message sign-in needs an SMS provider. On your own computer, test messages arrive in the local mailbox instead.
+- The iPhone and Android apps are not built.
+- The product name on screen ("Story to Book") and the icon are placeholders. The terms and privacy pages are drafts that need legal review.
 
 ## Screenshots
 
@@ -59,7 +63,17 @@ pnpm run setup
 pnpm dev
 ```
 
-Open http://localhost:3000. Emails arrive at http://localhost:54324 and never leave your computer. For sample stories, run `pnpm demo` in a second terminal.
+Open http://localhost:3000. Emails arrive at http://localhost:54324 and never leave your computer.
+
+For sample stories, leave the site running and use a second terminal:
+
+```bash
+pnpm demo
+```
+
+Then sign in as `writer@local.test` with the password `sample password for local use`. The account `admin@local.test` has the same password and opens the admin pages, after you set up an authenticator app. Both exist only on your computer.
+
+To stop, press Ctrl+C and run `pnpm db:stop`. Your data is kept.
 
 [SETUP.md](SETUP.md) covers each step in detail, the tests, and how to put the site online.
 
@@ -85,6 +99,8 @@ Supabase provides Postgres, sign-in and file storage. The job queue is a Postgre
 | `pnpm build`, then `pnpm start` | The same as hosted |
 | `pnpm typecheck` and `pnpm lint` | Code checks |
 | `pnpm test` | Unit tests |
+| `pnpm test:files` | Makes sample books and checks them with EPUBCheck |
+| `pnpm db:stop` | Stops the local Supabase |
 | `pnpm db:reset` | Empties the local database and creates it again |
 
-The other tests need a running site. See [SETUP.md](SETUP.md#4-run-the-tests).
+The database, API, browser and load tests need the local Supabase and a built site. See [SETUP.md](SETUP.md#4-run-the-tests).
