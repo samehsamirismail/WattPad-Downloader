@@ -1,0 +1,13 @@
+.git
+.github
+.env*
+!.env.example
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+docs
+tests
+test-results
+playwright-report
+supabase/.temp
+supabase/.branches

@@ -1,0 +1,86 @@
+:root { color-scheme: light; interpolate-size: allow-keywords; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font: var(--text-body); color: var(--color-ink); background: var(--color-paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1 { font: var(--text-title-1-compact); }
+h2 { font: var(--text-title-2); }
+h3 { font: var(--text-title-3); }
+h1:focus { outline: none; }
+@media (min-width: 600px) { h1 { font: var(--text-title-1); } }
+a { color: var(--color-cloth); text-underline-offset: 3px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus, var(--color-ink)); outline-offset: 2px; }
+main { flex: 1; width: 100%; }
+svg { flex: none; }
+[hidden] { display: none !important; }
+
+/* Text the writer wrote uses the story typeface. Arabic has its own sizes (DESIGN 4.3). */
+.story-title { font: var(--story-title-compact); }
+.story-title:lang(ar) { font: var(--story-title-compact-ar); }
+.story-item { font: var(--story-item); }
+.story-item:lang(ar) { font: var(--story-item-ar); }
+.story-body { font: var(--story-body); }
+.story-body:lang(ar) { font: var(--story-body-ar); }
+.story-body h2 { font: var(--story-heading); margin-block: 1em .5em; }
+.story-body:lang(ar) h2 { font: var(--story-heading-ar); }
+.story-body p { margin-block: 0 .8em; }
+.story-body hr, .scene-break { border: 0; text-align: center; margin-block: 1em; height: auto; }
+.story-body hr::before { content: '* * *'; }
+@media (min-width: 600px) {
+  .story-title { font: var(--story-title); }
+  .story-title:lang(ar) { font: var(--story-title-ar); }
+}
+.two-lines { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: var(--space-4); top: -100px; background: var(--color-paper); padding: var(--space-3); z-index: 5; }
+.skip:focus { top: var(--space-2); }
+.soft { color: var(--color-ink-soft); }
+.small { font: var(--text-small); }
+.page { padding: var(--space-6) var(--space-4) var(--space-7); margin-inline: auto; width: 100%; }
+.w-form { max-width: calc(var(--width-form) + 2 * var(--space-4)); }
+.w-reading { max-width: calc(var(--width-reading) + 2 * var(--space-4)); }
+.w-list { max-width: calc(var(--width-list) + 2 * var(--space-4)); }
+.w-wide { max-width: calc(var(--width-wide) + 2 * var(--space-4)); }
+@media (min-width: 600px) {
+  .page { padding-inline: var(--space-5); }
+  .w-form { max-width: calc(var(--width-form) + 2 * var(--space-5)); }
+  .w-reading { max-width: calc(var(--width-reading) + 2 * var(--space-5)); }
+  .w-list { max-width: calc(var(--width-list) + 2 * var(--space-5)); }
+  .w-wide { max-width: calc(var(--width-wide) + 2 * var(--space-5)); }
+}
+@media (min-width: 1024px) {
+  .page { padding-inline: var(--space-6); }
+  .w-form { max-width: calc(var(--width-form) + 2 * var(--space-6)); }
+  .w-reading { max-width: calc(var(--width-reading) + 2 * var(--space-6)); }
+  .w-list { max-width: calc(var(--width-list) + 2 * var(--space-6)); }
+  .w-wide { max-width: calc(var(--width-wide) + 2 * var(--space-6)); }
+}
+.stack { display: flex; flex-direction: column; gap: var(--space-5); }
+.stack-tight { display: flex; flex-direction: column; gap: var(--space-2); }
+.stack-loose { display: flex; flex-direction: column; gap: var(--space-7); }
+.bar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.between { justify-content: space-between; }
+.prose { display: flex; flex-direction: column; gap: var(--space-4); max-width: 65ch; }
+.prose h2 { margin-top: var(--space-5); }
+.prose ul { list-style: disc; padding-inline-start: 1.25em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  .spin, .spin * { animation-duration: 1s !important; }
+}
+
+/* Editor (Tiptap's own style injection is off because of the content security policy) */
+.ProseMirror { outline: none; white-space: break-spaces; overflow-wrap: break-word; min-height: 50vh; }
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); color: var(--color-ink-soft); float: inline-start; height: 0; pointer-events: none;
+}
+.ProseMirror hr { cursor: default; }
+.ProseMirror hr.ProseMirror-selectednode { background: var(--color-cloth-tint); }
+.ProseMirror [contenteditable='false'] { white-space: normal; }
+.ProseMirror-trailingBreak { white-space: pre-wrap; }
+.ProseMirror-hideselection *::selection { background: transparent; }
+.reference { font: var(--text-title-1); overflow-wrap: anywhere; }

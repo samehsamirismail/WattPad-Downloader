@@ -1,0 +1,35 @@
+#!/bin/bash
+# Puts a backup into a NEW, EMPTY project that already has the migrations. Run by hand, see SETUP.md.
+# Usage: restore <private key file> <backup.dump.age> <newest deleted-users.txt>
+. /ops/common.sh
+connect
+key="${1:?private key file}" dump="${2:?backup file}" deleted="${3:?deleted users file}"
+query() { psql "$DATABASE_OWNER_URL" --no-psqlrc -v ON_ERROR_STOP=1 --quiet "$@"; }
+
+if [ "$(query -Atc 'select count(*) from auth.users')" != 0 ]; then
+  echo 'This database already has users. Restore only into a new, empty project.' >&2
+  exit 1
+fi
+
+plain="$(mktemp -d)"
+trap 'rm -rf "$plain"' EXIT
+age --decrypt --identity "$key" --output "$plain/dump" "$dump"
+# Supabase owns the structure of auth and keeps its own list of its migrations.
+pg_restore --list "$plain/dump" | grep 'TABLE DATA' | grep -v 'auth schema_migrations' > "$plain/list"
+{
+  echo 'begin; set local session_replication_role = replica; delete from app.worker_status;'
+  # pg_restore clears the search path for the rest of the transaction, which the statements below allow for.
+  pg_restore --data-only --use-list "$plain/list" --file - "$plain/dump"
+  echo 'create temp table gone (id uuid);'
+  echo 'copy gone from stdin;'
+  grep -E '^[0-9a-f-]{36}$' "$deleted" || true
+  echo '\.'
+  # Now with foreign keys active, so that everything these users owned goes too.
+  echo 'set local session_replication_role = origin;'
+  echo 'delete from auth.users where id in (select id from gone);'
+  # Everyone signs in again, and links to files that were not restored are removed.
+  echo 'delete from auth.sessions; delete from app.sessions;'
+  echo 'commit;'
+} > "$plain/sql"
+query --file "$plain/sql" > /dev/null
+echo "Restored $(query -Atc 'select count(*) from auth.users') users and $(query -Atc 'select count(*) from app.stories') stories."
