@@ -17,6 +17,34 @@ Text message sign-in is built but switched off, because no SMS provider has been
 
 The product name on screen ("Story to Book") is a placeholder. The terms and privacy pages are drafts that need legal review.
 
+## Screenshots
+
+These show the website running on a local computer with the sample stories from `pnpm demo`.
+
+### Home page
+
+![Home page with a sample book, its chapter list, and preview pages in English and Arabic](docs/screenshots/home.png)
+
+### Library
+
+![Library listing six sample stories, two of them marked Ready](docs/screenshots/library.png)
+
+### Chapters
+
+![Chapters tab of a story, with four chapters and buttons to paste text or upload a file](docs/screenshots/chapters.png)
+
+### Editor with an Arabic story
+
+![Chapter editor showing Arabic text from right to left, with the chapter list on the left](docs/screenshots/editor-arabic.png)
+
+### Convert and download
+
+![Convert tab with EPUB and PDF choices and two finished files to download](docs/screenshots/convert.png)
+
+### Library on a phone
+
+<img src="docs/screenshots/library-phone.png" alt="The library in a phone-width browser window" width="300">
+
 ## Run it on your computer
 
 You need [Node.js 24](https://nodejs.org), [Docker](https://docs.docker.com/get-docker/) (running) and Git.
