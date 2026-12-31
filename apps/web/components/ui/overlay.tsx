@@ -41,18 +41,22 @@ export function ConfirmDialog({ title, children, keep, confirm, busy, onClose, o
 export interface MenuItem { label: string; onSelect?: () => void; href?: string; destructive?: boolean; disabled?: boolean }
 
 export function Menu({ label, items }: { label: string; items: MenuItem[] }) {
+  // The chosen action waits until the closing menu has given focus back. Otherwise a slow device moves focus
+  // away from the field or dialog that the action has just opened.
+  const chosen = useRef<(() => void) | undefined>(undefined)
   return (
     <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger asChild><IconButton label={label}><EllipsisVertical size={20} /></IconButton></DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content className={css.menu} align="end" sideOffset={4} collisionPadding={8}>
+        <DropdownMenu.Content className={css.menu} align="end" sideOffset={4} collisionPadding={8}
+          onCloseAutoFocus={() => { const run = chosen.current; chosen.current = undefined; if (run) queueMicrotask(run) }}>
           {items.map((item) => (
             <div key={item.label} role="none">
               {item.destructive && <DropdownMenu.Separator className={css.menuLine} />}
               {item.href
                 ? <DropdownMenu.Item className={css.menuItem} asChild><Link href={item.href}>{item.label}</Link></DropdownMenu.Item>
                 : <DropdownMenu.Item className={css.menuItem} disabled={item.disabled ?? false} data-destructive={item.destructive || undefined}
-                    onSelect={() => { const run = item.onSelect; if (run) setTimeout(run) }}>{item.label}</DropdownMenu.Item>}
+                    onSelect={() => { chosen.current = item.onSelect }}>{item.label}</DropdownMenu.Item>}
             </div>
           ))}
         </DropdownMenu.Content>

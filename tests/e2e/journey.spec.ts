@@ -136,6 +136,26 @@ test('chapters: upload, review, rename, move and delete, by keyboard and menu', 
   await expect(names).toHaveText(['Chapter 2'])
 })
 
+test('renaming from the menu keeps its field open on a slow device', async ({ page }) => {
+  // Timers may fire late but in order, so space the immediate ones 25 ms apart.
+  await page.addInitScript(() => {
+    const real = window.setTimeout
+    let last = 0
+    window.setTimeout = ((run: TimerHandler, ms?: number, ...rest: unknown[]) => {
+      if (ms) return real(run, ms, ...rest)
+      last = Math.max(performance.now(), last + 25)
+      return real(run, last - performance.now(), ...rest)
+    }) as typeof window.setTimeout
+  })
+  const v = await signedIn(page), s = await v.story()
+  await v.chapter(s.id, 'One')
+  await page.goto(`/stories/${s.id}/chapters`)
+  await page.getByRole('button', { name: 'More actions for One' }).click()
+  await page.getByRole('menuitem', { name: 'Rename' }).click()
+  await page.waitForTimeout(300)
+  await expect(page.getByLabel('Chapter name')).toBeFocused()
+})
+
 test('a dragged chapter lands where the line shows', async ({ page }, info) => {
   test.skip(info.project.name === 'phone', 'Browsers start native dragging with a mouse. Phones use the menu.')
   const v = await signedIn(page), s = await v.story()
@@ -160,7 +180,8 @@ test('text survives lost connections and a closed page (FR17)', async ({ page })
   await page.reload()
   await saved(page)
   await expect.poll(async () => (await v.ok('GET', `/chapters/${c.id}`)).html).toContain('Offline words.')
-  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('draft:')))).toEqual([])
+  // The draft goes once the page has the server's answer, a moment after the server has the text.
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('draft:')))).toEqual([])
 })
 
 test('two devices: the writer compares and chooses', async ({ page }) => {
