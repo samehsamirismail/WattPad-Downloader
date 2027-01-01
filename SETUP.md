@@ -131,6 +131,31 @@ Two questions should be settled before real people sign up:
 
 Do parts 6 to 12 once for staging, with its own keys and projects. Then repeat them for production. Never reuse a key between the two.
 
+## A free trial site
+
+The `all` image runs the website and the worker in one container, which fits on Render's free plan (512 MB). Use it to try the site with a few people. It has no backups, and no bought domain. It sleeps after 15 minutes without visitors, and the next visit takes about a minute.
+
+1. Do part 7, steps 1 to 9, on Supabase's free plan.
+2. In Render, create a Docker web service from this repository on the free plan in Frankfurt. The health check path is `/api/health`.
+3. Add the website and worker settings from `.env.example`, with `APP_ENV=staging`, `CLIENT_IP_HEADER=cf-connecting-ip`, `WORKER_SLOTS=1` and `CHROMIUM_SANDBOX=off`. `DATABASE_URL` signs in as `app_api`, and `WORKER_DATABASE_URL` as `app_worker`. Leave `RESEND_API_KEY` and `MAIL_FROM` empty.
+4. Sign-in codes need a mailbox that can send them. With Gmail, turn on two-step sign-in and create an [app password](https://myaccount.google.com/apppasswords). People who sign up will see this address as the sender.
+5. Add these settings too. The container applies the sign-in settings to Supabase when it starts.
+
+   ```bash
+   SUPABASE_PROJECT_REF=
+   SUPABASE_ACCESS_TOKEN=
+   SUPABASE_PLAN=free
+   SMTP_HOST=smtp.gmail.com
+   SMTP_USER=<your Gmail address>
+   SMTP_PASSWORD=<the app password>
+   SMTP_FROM=<your Gmail address>
+   SMTP_SENDER_NAME=Samir Bookstore
+   ```
+
+6. When codes arrive, remove `SUPABASE_ACCESS_TOKEN` and `SMTP_PASSWORD` from Render, and delete the token in Supabase.
+
+Without Resend, the site does not send its other emails: the notice that a data copy is ready, the one that an account already exists, and alerts to the owner.
+
 ## 6. Domain and email
 
 1. Choose an address for the site, such as `app.your-domain.com`, and one for staging.

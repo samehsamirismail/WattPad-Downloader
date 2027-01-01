@@ -24,7 +24,8 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 
 ## What is still open
 
-- The website is not online yet. It runs on your own computer, and the hosting steps in [SETUP.md](SETUP.md) have not been tried with real accounts. Until then, the Android app needs that computer running on the same Wi-Fi.
+- The website is online as a trial at https://samir-bookstore.onrender.com, on free plans. It sleeps after 15 minutes without visitors, and the next visit takes about a minute. The full hosting steps in [SETUP.md](SETUP.md), with backups and a domain, have not been tried.
+- Creating an account on the trial website does not work yet, because its sign-in emails are not set up. The public pages work. Writing, publishing and downloading have only been tested on a local computer.
 - Facebook and Apple sign-in are built but need developer accounts. Facebook was tested against a stand-in, and Apple has not been tested.
 - Text message sign-in needs an SMS provider. On your own computer, test messages arrive in the local mailbox instead.
 - The iPhone app is not built.
@@ -68,11 +69,11 @@ These show the website running on a local computer with the sample stories from 
 
 ## Android app
 
-[Download the APK](https://github.com/samehsamirismail/WattPad-Downloader/raw/main/apps/android/samir-bookstore-0.1.0.apk) on a phone with Android 10 or later and open the file. Android asks you to allow installs from your browser, because the app does not come from Google Play.
+[Download the APK](https://github.com/samehsamirismail/WattPad-Downloader/raw/main/apps/android/samir-bookstore-0.2.0.apk) on a phone with Android 10 or later and open the file. Android asks you to allow installs from your browser, because the app does not come from Google Play.
 
-The app opens the website and does not work without it. Until the website is online, the phone must be on the same Wi-Fi as a computer running the site. The [Android guide](apps/android/README.md) has the steps.
+The app opens the trial website and does not work without it. To use your own site instead, see the [Android guide](apps/android/README.md).
 
-An earlier build opened the home page on a simulated Android 11 phone. Sign-in, file upload, downloads and real phones have not been tested in the app.
+An earlier build opened the home page on a simulated Android 11 phone. Version 0.2.0 has not been opened on a phone yet. Sign-in, file upload, downloads and real phones have not been tested in the app.
 
 ## Run it on your computer
 

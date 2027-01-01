@@ -67,6 +67,11 @@ describe('environment variables (SEC2)', () => {
   test.each(Object.keys(good))('without %s it refuses to start and names it', (name) => {
     expect(() => parseEnv(envSchemas.Web, { ...good, [name]: '' })).toThrow(name)
   })
+  test('staging runs without a mail service, but not with half of one', () => {
+    const staging = { ...good, APP_ENV: 'staging', RESEND_API_KEY: '', MAIL_FROM: '' }
+    expect(parseEnv(envSchemas.Web, staging).APP_ENV).toBe('staging')
+    expect(() => parseEnv(envSchemas.Web, { ...staging, RESEND_API_KEY: 'r' })).toThrow('MAIL_FROM')
+  })
   test('the message never shows a value', () => {
     try { parseEnv(envSchemas.Web, { ...good, HASH_KEY: 'secret-but-wrong' }); expect.unreachable() } catch (e) { expect(String(e)).not.toContain('secret-but-wrong') }
   })
