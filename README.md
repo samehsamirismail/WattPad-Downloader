@@ -1,11 +1,17 @@
 # WattPad-Downloader
 
-A website where writers paste or upload stories they own, or may use, and download them as EPUB or PDF books. It handles English and Arabic text, including right-to-left pages.
+A website for writing stories, publishing them for anyone to read, and downloading them as EPUB or PDF books. Writers can start on an empty page or bring in a story they already have by pasting or uploading it. It works on phones and computers, in English and Arabic.
 
 It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, so writers bring their own text. This project has no connection to Wattpad.
 
+![Home page with a page to start writing on, and a book cover that shows the title as you type](docs/screenshots/home.png)
+
 ## What works today
 
+- A home page you can write on. The first lines move into a new story once you have an account.
+- One press on "Start writing", or on "Write" in the phone's bottom bar, opens an empty page
+- Publishing: the writer puts a story at its own address, where anyone can read it without an account. Later edits stay private until the writer publishes them, and a story can be taken down at any time.
+- A "Read" page that lists published stories, newest first
 - Accounts with email and a password, a list of active sessions, a copy of your data, and account deletion
 - Stories with a cover, up to 200 chapters and 500,000 words
 - Chapters by pasting, or from a DOCX, TXT or HTML file that is split into chapters for review
@@ -23,15 +29,17 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 
 ## Screenshots
 
-These show the website running on a local computer with the sample stories from `pnpm demo`.
+These show the website running on a local computer with the sample stories from `pnpm demo`. The home page is at the top of this file.
 
-### Home page
+### On a phone
 
-![Home page with a sample book, its chapter list, and preview pages in English and Arabic](docs/screenshots/home.png)
+| Home page | Published story | Library | Editor |
+|---|---|---|---|
+| <img src="docs/screenshots/home-phone.png" alt="Home page on a phone, with a page to start writing on" width="200"> | <img src="docs/screenshots/read-phone.png" alt="A published story on a phone, with its cover, description and two chapters" width="200"> | <img src="docs/screenshots/library-phone.png" alt="Library on a phone, with a bottom bar for Read, Write, Library and Account" width="200"> | <img src="docs/screenshots/editor-phone.png" alt="Chapter editor on a phone, with formatting buttons and a Saved label" width="200"> |
 
 ### Library
 
-![Library listing six sample stories, two of them marked Ready](docs/screenshots/library.png)
+![Library listing sample stories, three of them published and two with finished files](docs/screenshots/library.png)
 
 ### Chapters
 
@@ -41,13 +49,19 @@ These show the website running on a local computer with the sample stories from 
 
 ![Chapter editor showing Arabic text from right to left, with the chapter list on the left](docs/screenshots/editor-arabic.png)
 
+### Publish
+
+![Publish tab with the cover, title and author name that readers will see](docs/screenshots/publish.png)
+
+### Read
+
+![Read page with three published stories, one of them in Arabic](docs/screenshots/read.png)
+
+![A chapter of a published story with a Next chapter button](docs/screenshots/read-chapter.png)
+
 ### Convert and download
 
 ![Convert tab with EPUB and PDF choices and two finished files to download](docs/screenshots/convert.png)
-
-### Library on a phone
-
-<img src="docs/screenshots/library-phone.png" alt="The library in a phone-width browser window" width="300">
 
 ## Run it on your computer
 

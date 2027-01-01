@@ -5,9 +5,16 @@ updates:
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
     groups: { minor: { update-types: [minor, patch] } }
+    ignore: # each needs its own planned change
+      - { dependency-name: '@types/node', update-types: ['version-update:semver-major'] } # follows Node.js 24
+      - { dependency-name: typescript, update-types: ['version-update:semver-major'] } # waits for typescript-eslint
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - { dependency-name: node, update-types: ['version-update:semver-major'] } # the project runs on Node.js 24
+      - { dependency-name: postgres, update-types: ['version-update:semver-major'] } # matches the Supabase database
+      - { dependency-name: playwright } # must match playwright-core in apps/worker

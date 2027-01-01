@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
+import { sameText as sameDraft } from '../../apps/web/lib/drafts.ts'
 import { proposeChapters } from '../../apps/worker/src/import/split.ts'
 import { safeFileName } from '../../packages/core/src/conversions.ts'
 import { decrypt, encrypt, sameText } from '../../packages/core/src/crypto.ts'
@@ -93,4 +94,12 @@ test('every API route goes through a guard, and every admin route through the ad
       expect(`${file} ${method} ${rest}`).toMatch(file.startsWith('admin') ? / = adminRoute\(/ : / = (public|user)Route\(/)
     }
   }
+})
+
+test('a draft equals the saved chapter when only the cleaning of the server sets them apart', () => {
+  const typed = '<p>One <em>two</em> </p><p></p><h2> Three</h2>'
+  const draft = { title: 'A', html: typed }
+  expect(sameDraft(draft, { title: 'A', html: cleanChapter(typed).html })).toBe(true)
+  expect(sameDraft(draft, { title: 'B', html: cleanChapter(typed).html })).toBe(false)
+  expect(sameDraft(draft, { title: 'A', html: '<p>One two</p><h2>Three</h2>' })).toBe(false)
 })

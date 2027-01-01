@@ -32,6 +32,38 @@ describe.concurrent('stories and chapters', () => {
     expect((await v.ok('GET', '/stories?q=zebraFISH')).total).toBe(51)
   })
 
+  test('publishing needs the author and some text, and shows a copy', async () => {
+    const v = await new Visitor().signUp(), visitor = new Visitor()
+    const s = await v.story({ rights: 'permission' })
+    const publish = () => v.api('PUT', `/stories/${s.id}/publication`)
+    expect((await publish()).body.error.code).toBe('RIGHTS_REQUIRED')
+    await v.ok('PUT', `/stories/${s.id}/rights`, { choice: 'author' })
+    await v.chapter(s.id, 'Empty', '')
+    expect((await publish()).body.error.code).toBe('NOTHING_TO_PUBLISH')
+    const c = await v.chapter(s.id, 'Full', `<p>Zebrafish ${ATTACK}</p>`)
+    expect((await v.upload(s.id, 'a.txt', 'x')).status).toBe(202)
+    expect((await publish()).body).toMatchObject({ unpublishedChanges: false, rightsLocked: true })
+    // The answer about the writer can't change while the story is public.
+    expect((await v.ok('PUT', `/stories/${s.id}/rights`, { choice: 'permission' })).rights.choice).toBe('author')
+    const page = await (await visitor.raw('GET', `/read/${s.id}/${c.id}`)).text()
+    expect(page).toContain('Zebrafish')
+    expect(page).not.toContain('<script>alert')
+    expect(page).not.toContain(v.email)
+    expect(page).not.toContain(v.id)
+
+    await v.ok('PATCH', `/chapters/${c.id}`, { title: 'Renamed', version: c.version })
+    expect((await v.ok('GET', `/stories/${s.id}`)).unpublishedChanges).toBe(true)
+    expect(await (await visitor.raw('GET', `/read/${s.id}`)).text()).not.toContain('Renamed')
+
+    const cover = `/published/${s.id}/cover`
+    expect((await visitor.api('GET', cover)).status).toBe(404)
+    await v.api('PUT', `/stories/${s.id}/cover`, fileForm('c.png', png))
+    expect((await visitor.api('GET', cover)).status).toBe(200)
+    await v.ok('DELETE', `/stories/${s.id}/publication`)
+    expect((await visitor.api('GET', cover)).status).toBe(404)
+    expect((await visitor.raw('GET', `/read/${s.id}`)).status).toBe(404)
+  })
+
   test('chapters keep their order through moves and deletes', async () => {
     const v = await new Visitor().signUp(), s = await v.story()
     const [a, b, c] = [await v.chapter(s.id, 'A'), await v.chapter(s.id, 'B'), await v.chapter(s.id, 'C')]

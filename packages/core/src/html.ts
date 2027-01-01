@@ -10,7 +10,7 @@ const BLOCK_TAGS = new Set([
   'table', 'thead', 'tbody', 'tr', 'td', 'th', 'figure', 'figcaption', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
 ])
 
-const escape = (s: string) =>
+export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 /** Characters that Postgres or XML refuse. */
 const printable = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffe\uffff]/g, '')  
@@ -74,7 +74,7 @@ export function toBlocks(dirty: string): { blocks: Block[]; removedImages: numbe
     },
     ontext(text) {
       const t = text.replace(/[ \t\r\n]+/g, ' ')
-      html += escape(t)
+      html += escapeHtml(t)
       plain += t
     },
     onclosetag(tag) {

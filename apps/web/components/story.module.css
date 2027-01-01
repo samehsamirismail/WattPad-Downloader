@@ -17,7 +17,8 @@
 .chapter[data-drop='before']::before { top: -1px; } .chapter[data-drop='after']::after { bottom: -1px; }
 .rename { display: flex; gap: var(--space-2); align-items: center; position: relative; z-index: 1; }
 .rename input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--space-3); border: var(--border-control); border-radius: var(--radius-control); }
-.sticky { position: sticky; bottom: 0; background: var(--color-paper); padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 2; }
+.address { font: var(--text-body); font-family: var(--font-ui); overflow-wrap: anywhere; user-select: all; }
+.sticky { position: sticky; bottom: var(--bottom-bar); background: var(--color-paper); padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 2; }
 @media (min-width: 600px) { .sticky { position: static; padding: 0; } }
 
 /* Split review */
@@ -30,8 +31,10 @@
 .editorLayout { flex: 1; background: var(--color-board); }
 .editorColumns { display: grid; grid-template-columns: minmax(0, 1fr); max-width: calc(var(--width-wide) + 2 * var(--space-6)); margin-inline: auto; }
 .sidebar { display: none; }
-.compactBar { padding: var(--space-2) var(--space-4); }
+.compactBar { display: flex; justify-content: space-between; padding: var(--space-2) var(--space-4); }
 .toolbar { position: sticky; top: 0; z-index: 3; background: var(--color-paper); border-bottom: var(--border-line); display: flex; align-items: center; gap: 0; padding-inline: var(--space-1); overflow-x: auto; }
+/* On the narrowest phones the buttons give way, so the save status stays in view. */
+.toolbar > button { flex: 0 1 44px; min-width: 36px; padding-inline: 0; }
 .toolbar button[aria-pressed='true'] { background: var(--color-cloth-tint); }
 .toolbarStatus { margin-inline-start: auto; padding-inline: var(--space-3); }
 .notices { padding: var(--space-3) var(--space-4) 0; }

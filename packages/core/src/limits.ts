@@ -21,6 +21,7 @@ export const RULES = {
   convertDay: { max: 30, seconds: DAY },
   upload: { max: 30, seconds: HOUR },
   report: { max: 5, seconds: DAY },
+  publicCover: { max: 600, seconds: MINUTE }, // one page of stories shows many covers
   general: { max: 100, seconds: MINUTE },
 } as const
 export type Rule = keyof typeof RULES

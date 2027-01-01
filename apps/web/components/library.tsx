@@ -9,6 +9,7 @@ import { Button, ButtonLink, Cover, coverSrc, cx, EmptyState, Name, PlaceholderR
 import { SearchField } from './ui/fields.tsx'
 import { Menu, useToast } from './ui/overlay.tsx'
 import { Announce, ErrorNotice, PageTitle, When } from './ui/page.tsx'
+import { OpenStart, WriteButton } from './write.tsx'
 import css from './ui/ui.module.css'
 
 export function Library({ first }: { first: StoryList }) {
@@ -37,14 +38,16 @@ export function Library({ first }: { first: StoryList }) {
 
   return (
     <div className="stack">
-      <div className="bar between"><PageTitle>Library</PageTitle><ButtonLink look="primary" href="/stories/new">New story</ButtonLink></div>
+      <div className="bar between"><PageTitle>Library</PageTitle>
+        <div className="bar"><ButtonLink href="/stories/new">Bring in a story</ButtonLink><WriteButton className={css.wideOnly!} /></div></div>
+      <OpenStart />
       {searchable && <SearchField label="Search by title" value={text} onChange={setText} />}
       <Announce>{q && !query.isFetching ? `${plural(total, 'story', 'stories')} found` : ''}</Announce>
       {query.isError && <ErrorNotice error={query.error} title="We couldn't load your stories" onRetry={() => void query.refetch()} />}
       {query.isPending && <PlaceholderRows />}
       {query.data && items.length === 0 && (q
         ? <EmptyState title={`No stories match “${q}”`} action={<Button onClick={() => setText('')}>Clear search</Button>} />
-        : <EmptyState title="You have no stories yet">Add your chapters once, and make an EPUB or PDF whenever you need one.</EmptyState>)}
+        : <EmptyState title="You have no stories yet" action={<WriteButton className={css.compactOnly!} />}>Start writing on an empty page, or bring in a story you have somewhere else.</EmptyState>)}
       {items.length > 0 && <ul className={css.rows}>{items.map((s) => <StoryRow key={s.id} story={s} onDelete={() => setDeleting(s)} />)}</ul>}
       {query.hasNextPage && <div><Button busy={query.isFetchingNextPage && 'Loading more'} onClick={() => void query.fetchNextPage()}>Show more stories</Button></div>}
       {deleting && <DeleteStoryDialog story={deleting} onClose={() => setDeleting(null)} onDeleted={() => {
@@ -60,14 +63,15 @@ function StoryRow({ story: s, onDelete }: { story: StoryItem; onDelete: () => vo
     <li className={css.row}>
       <Cover title={s.title} author={s.authorName} language={s.language} size="small" src={coverSrc(s)} />
       <div className={css.rowMain}>
-        <Link href={`/stories/${s.id}/chapters`} className={cx(css.rowLink, 'story-item two-lines')} lang={s.language}><Name>{s.title}</Name></Link>
-        <span className={css.detail}>{plural(s.chapterCount, 'chapter')}, edited <When at={s.updatedAt} /></span>
+        <Link prefetch={false} href={`/stories/${s.id}/chapters`} className={cx(css.rowLink, 'story-item two-lines')} lang={s.language}><Name>{s.title}</Name></Link>
+        <span className={css.detail}>{plural(s.chapterCount, 'chapter')}, edited <When at={s.updatedAt} />{s.published && !s.blocked && ', published'}</span>
         {status && <Status is={status} className={css.compactOnly} />}
       </div>
       <div className={css.rowEnd}>
         {status && <Status is={status} className={css.wideOnly} />}
         <Menu label={`More actions for ${s.title}`} items={[
           { label: 'Convert', href: `/stories/${s.id}/convert` },
+          { label: 'Publish', href: `/stories/${s.id}/publish` },
           { label: 'Edit details', href: `/stories/${s.id}/details` },
           { label: 'Delete story', destructive: true, onSelect: onDelete },
         ]} />

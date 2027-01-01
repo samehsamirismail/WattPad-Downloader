@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState, type DragEvent } from 'react'
 import { api } from '@app/shared/api-client'
-import { MAX_UPLOAD_BYTES } from '@app/shared/limits'
+import { MAX_UPLOAD_BYTES, newChapterName } from '@app/shared/limits'
 import type { Chapter, ChapterItem, ImportView, Language } from '@app/shared/schemas'
 import { upload } from '@/lib/upload'
 import { SplitReview, waitForImport } from './split-review.tsx'
@@ -24,7 +24,6 @@ const FILE_ERRORS = {
   NO_TEXT_FOUND: "We found no text in this file. Scanned pages don't contain text we can read.",
 }
 type List = { items: ChapterItem[] }
-export const newChapterName = (language: Language, n: number) => (language === 'ar' ? `الفصل ${n}` : `Chapter ${n}`)
 
 export function Chapters({ storyId, language, first }: { storyId: string; language: Language; first: ChapterItem[] }) {
   const key = ['chapters', storyId]
@@ -151,7 +150,7 @@ export function Chapters({ storyId, language, first }: { storyId: string; langua
                   </div>
                   <div className={ui.rowMain}>
                     {renaming === c.id ? <Rename chapter={c} onSave={(t) => void rename(c, t)} onCancel={() => setRenaming(null)} />
-                      : <Link href={`/stories/${storyId}/chapters/${c.id}`} className={cx(ui.rowLink, 'story-item two-lines')} lang={language}><Name>{c.title}</Name></Link>}
+                      : <Link prefetch={false} href={`/stories/${storyId}/chapters/${c.id}`} className={cx(ui.rowLink, 'story-item two-lines')} lang={language}><Name>{c.title}</Name></Link>}
                     <span className={ui.detail}>{plural(c.wordCount, 'word')}</span>
                   </div>
                   <div className={ui.rowEnd}>

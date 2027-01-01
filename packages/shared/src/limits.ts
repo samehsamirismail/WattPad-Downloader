@@ -11,11 +11,16 @@ export const FILE_DAYS = 30
 // D5 is open, so this is a plain description and not a brand. Change it here once a name is chosen.
 export const PRODUCT_NAME = 'Story to Book'
 
+/** What a story and its chapters are called until the writer names them. */
+export const UNTITLED = { en: 'Untitled story', ar: 'قصة بلا عنوان' } as const
+export const UNNAMED = 'Unnamed author'
+export const newChapterName = (language: 'en' | 'ar', n: number) => (language === 'ar' ? `الفصل ${n}` : `Chapter ${n}`)
+
 /** Raise a version whenever the wording changes. It is stored with each acceptance (FR9, FR12). */
 export const WORDING = {
   age: { version: '2026-12-30', text: 'I am 18 or older' },
-  terms: { version: '2026-12-30' },
-  privacy: { version: '2026-12-30' },
+  terms: { version: '2027-01-01' },
+  privacy: { version: '2027-01-01' },
   rights: {
     version: '2026-12-30',
     author: 'I wrote this story',

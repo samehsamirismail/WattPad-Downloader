@@ -9,7 +9,7 @@ import type { Visitor } from '@app/core/auth'
 import { webEnv } from '@app/core/env'
 import { AppError } from '@app/core/errors'
 import { requireAdmin, requireUser, type Allow, type CurrentUser } from '@app/core/guard'
-import { checkLimit } from '@app/core/limits'
+import { checkLimit, type Rule } from '@app/core/limits'
 import { describeError, log } from '@app/core/log'
 import { sessionClient, visitorFrom } from './request.ts'
 
@@ -48,9 +48,9 @@ function route(pattern: string, run: Handler<Ctx>) {
   }
 }
 
-/** Anyone may call it, within the general limit for their address. */
-export const publicRoute = (pattern: string, run: Handler<Ctx>) => route(pattern, async (ctx) => {
-  await checkLimit('general', ctx.visitor.ip)
+/** Anyone may call it, within a limit for their address. */
+export const publicRoute = (pattern: string, run: Handler<Ctx>, rule: Rule = 'general') => route(pattern, async (ctx) => {
+  await checkLimit(rule, ctx.visitor.ip)
   return run(ctx)
 })
 

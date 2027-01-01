@@ -56,7 +56,7 @@ It creates two accounts with the password `sample password for local use`:
 
 | Email | What it shows |
 |---|---|
-| `writer@local.test` | Six stories, one of them in Arabic, with finished files |
+| `writer@local.test` | Six stories, one of them in Arabic. Three are published, and two have finished files. |
 | `admin@local.test` | The admin pages. They ask you to set up an authenticator app on the first visit. |
 
 To stop, press Ctrl+C and run `pnpm db:stop`. Your local data is kept. `pnpm db:reset` empties it.
