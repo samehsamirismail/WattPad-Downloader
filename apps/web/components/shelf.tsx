@@ -9,7 +9,7 @@ export const publicCoverSrc = (s: { id: string; coverVersion: string | null }) =
 export const Shelf = ({ stories }: { stories: PublicStory[] }) => (
   <ul className={css.shelf}>{stories.map((s) => (
     <li key={s.id} className={css.item}>
-      <Cover size="medium" title={s.title} author={s.authorName} language={s.language} src={publicCoverSrc(s)} />
+      <Cover storyId={s.id} size="large" title={s.title} author={s.authorName} language={s.language} src={publicCoverSrc(s)} />
       <div className={css.about}>
         {/* A long list must not load every page in advance, because each one counts toward the rate limit. */}
         <Link prefetch={false} href={`/read/${s.id}`} className={cx(css.itemLink, 'story-item two-lines')} lang={s.language}><Name>{s.title}</Name></Link>

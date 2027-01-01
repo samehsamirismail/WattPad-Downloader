@@ -262,8 +262,7 @@ It also deletes again every user who had deleted their account in the 30 days be
 ## Before launch
 
 - [ ] A lawyer has reviewed the terms, the privacy policy and where data is stored
-- [ ] Product name, minimum age and countries are decided. Change `PRODUCT_NAME` and `WORDING` in `packages/shared/src/limits.ts`.
-- [ ] The placeholder icon in `apps/web/app/icon.svg` is replaced
+- [ ] Minimum age and countries are decided. Change `WORDING` in `packages/shared/src/limits.ts`.
 - [ ] The load test passes against staging
 - [ ] Books open correctly in Apple Books, Google Play Books, Kindle and Kobo
 - [ ] The site has been tried in Firefox and Safari, and with a screen reader

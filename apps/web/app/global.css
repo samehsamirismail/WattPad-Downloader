@@ -1,9 +1,15 @@
+/* Hallmark · redesign: full · theme: custom (dealt Wayfind, Vantage and Ultraviolet set aside: mono and dark do not suit Arabic story text)
+ * idea: "you write straight into the open book" · genre: modern-minimal · type: Readex Pro, Literata with Noto Naskh Arabic
+ * accent: fountain-pen blue, marigold ribbon · posture: committed (home hero) · nav: wordmark, links, one action · footer: one link row
+ * hero: open spread (/) · signature: the two-page spread, mirrored for Arabic · shape: app screen elsewhere · v2.0.0 */
+/* critique: covers carry the color, so every other surface stays white or cool grey */
 :root { color-scheme: light; interpolate-size: allow-keywords; }
 *, *::before, *::after { box-sizing: border-box; }
-html { font: var(--text-body); color: var(--color-ink); background: var(--color-paper); -webkit-text-size-adjust: 100%; }
-body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+html { font: var(--text-body); color: var(--color-ink); background: var(--color-paper); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; border: 0; }
 ul, ol { list-style: none; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 h1 { font: var(--text-title-1-compact); }
 h2 { font: var(--text-title-2); }
 h3 { font: var(--text-title-3); }
@@ -38,7 +44,7 @@ svg { flex: none; }
 /* Room for the bar at the bottom of a phone (DESIGN 7.1). The editor uses the whole screen and hides it. */
 :root { --bottom-bar: 0px; }
 @media (max-width: 599px) {
-  :root:has([data-tabbar]):not(:has([data-editor])) { --bottom-bar: calc(56px + env(safe-area-inset-bottom)); }
+  :root:has([data-tabbar]):not(:has([data-editor])) { --bottom-bar: calc(64px + env(safe-area-inset-bottom)); }
   :root:has([data-editor]) [data-tabbar] { display: none; }
   body { padding-bottom: var(--bottom-bar); }
 }
@@ -48,13 +54,13 @@ svg { flex: none; }
 .skip:focus { top: var(--space-2); }
 .soft { color: var(--color-ink-soft); }
 .small { font: var(--text-small); }
-.page { padding: var(--space-6) var(--space-4) var(--space-7); margin-inline: auto; width: 100%; }
+.page { padding: var(--space-5) var(--space-4) var(--space-8); margin-inline: auto; width: 100%; }
 .w-form { max-width: calc(var(--width-form) + 2 * var(--space-4)); }
 .w-reading { max-width: calc(var(--width-reading) + 2 * var(--space-4)); }
 .w-list { max-width: calc(var(--width-list) + 2 * var(--space-4)); }
 .w-wide { max-width: calc(var(--width-wide) + 2 * var(--space-4)); }
 @media (min-width: 600px) {
-  .page { padding-inline: var(--space-5); }
+  .page { padding-inline: var(--space-5); padding-top: var(--space-7); }
   .w-form { max-width: calc(var(--width-form) + 2 * var(--space-5)); }
   .w-reading { max-width: calc(var(--width-reading) + 2 * var(--space-5)); }
   .w-list { max-width: calc(var(--width-list) + 2 * var(--space-5)); }
@@ -68,6 +74,7 @@ svg { flex: none; }
   .w-wide { max-width: calc(var(--width-wide) + 2 * var(--space-6)); }
 }
 .stack { display: flex; flex-direction: column; gap: var(--space-5); }
+.stack-wide { display: flex; flex-direction: column; gap: var(--space-6); }
 .stack-tight { display: flex; flex-direction: column; gap: var(--space-2); }
 .stack-loose { display: flex; flex-direction: column; gap: var(--space-7); }
 .bar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }

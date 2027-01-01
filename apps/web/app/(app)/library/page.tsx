@@ -7,5 +7,5 @@ import { pageUser } from '@/lib/page'
 export const metadata: Metadata = { title: 'Library' }
 
 export default async function Page() {
-  return <Main width="list"><Library first={await listStories(await pageUser(), { q: '' })} /></Main>
+  return <Main width="wide"><Library first={await listStories(await pageUser(), { q: '' })} /></Main>
 }

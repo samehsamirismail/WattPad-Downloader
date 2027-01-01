@@ -100,6 +100,7 @@ test('a draft equals the saved chapter when only the cleaning of the server sets
   const typed = '<p>One <em>two</em> </p><p></p><h2> Three</h2>'
   const draft = { title: 'A', html: typed }
   expect(sameDraft(draft, { title: 'A', html: cleanChapter(typed).html })).toBe(true)
+  expect(sameDraft({ title: 'A', html: '<p dir="auto">One two. </p>' }, { title: 'A', html: '<p>One two.</p>' })).toBe(true)
   expect(sameDraft(draft, { title: 'B', html: cleanChapter(typed).html })).toBe(false)
   expect(sameDraft(draft, { title: 'A', html: '<p>One two</p><h2>Three</h2>' })).toBe(false)
 })

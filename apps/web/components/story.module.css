@@ -17,7 +17,8 @@
 .chapter[data-drop='before']::before { top: -1px; } .chapter[data-drop='after']::after { bottom: -1px; }
 .rename { display: flex; gap: var(--space-2); align-items: center; position: relative; z-index: 1; }
 .rename input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--space-3); border: var(--border-control); border-radius: var(--radius-control); }
-.address { font: var(--text-body); font-family: var(--font-ui); overflow-wrap: anywhere; user-select: all; }
+/* One line to copy, set apart from the text around it */
+.address { background: var(--color-board); border-radius: var(--radius-control); padding: var(--space-3) var(--space-4); font: var(--text-body); font-family: var(--font-ui); overflow-wrap: anywhere; user-select: all; }
 .sticky { position: sticky; bottom: var(--bottom-bar); background: var(--color-paper); padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom)); z-index: 2; }
 @media (min-width: 600px) { .sticky { position: static; padding: 0; } }
 
@@ -35,31 +36,33 @@
 .toolbar { position: sticky; top: 0; z-index: 3; background: var(--color-paper); border-bottom: var(--border-line); display: flex; align-items: center; gap: 0; padding-inline: var(--space-1); overflow-x: auto; }
 /* On the narrowest phones the buttons give way, so the save status stays in view. */
 .toolbar > button { flex: 0 1 44px; min-width: 36px; padding-inline: 0; }
-.toolbar button[aria-pressed='true'] { background: var(--color-cloth-tint); }
-.toolbarStatus { margin-inline-start: auto; padding-inline: var(--space-3); }
+.toolbar button[aria-pressed='true'] { background: var(--color-cloth-tint); color: var(--color-cloth); }
+.toolbarStatus { display: flex; margin-inline-start: auto; padding-inline: var(--space-3); }
 .notices { padding: var(--space-3) var(--space-4) 0; }
 .notices:empty { display: none; }
-.sheet { background: var(--color-paper); padding: var(--space-5) 20px var(--space-7); }
+.sheet { background: var(--color-paper); padding: var(--space-5) 20px var(--space-7); min-height: 60vh; }
 .titleInput { width: 100%; border: 0; padding: 0; background: none; font: var(--story-title-compact); field-sizing: content; resize: none; margin-bottom: var(--space-5); }
 .titleInput:lang(ar) { font: var(--story-title-compact-ar); }
 .near { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4); }
 .near a { display: inline-flex; min-height: 44px; align-items: center; }
 @media (min-width: 600px) {
-  .sheet { padding: 48px; max-width: calc(var(--width-reading) + 96px); margin: var(--space-5) auto 0; }
+  .sheet { padding: 48px; max-width: calc(var(--width-reading) + 96px); margin: var(--space-4) auto 0; border-radius: var(--radius-overlay); }
   .notices, .near { max-width: calc(var(--width-reading) + 96px); margin-inline: auto; }
   .titleInput { font: var(--story-title); } .titleInput:lang(ar) { font: var(--story-title-ar); }
 }
 @media (min-width: 1024px) {
   .editorColumns { grid-template-columns: 280px minmax(0, 1fr); padding-inline: var(--space-6); }
+  .toolbar { top: var(--space-3); max-width: calc(var(--width-reading) + 96px); margin: var(--space-4) auto 0; border: var(--border-line); border-radius: var(--radius-overlay); padding: var(--space-1) var(--space-2); }
   .sidebar { display: block; position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow-y: auto; padding-block: var(--space-4); padding-inline-end: var(--space-4); }
-  .sidebar a { display: block; padding: 10px var(--space-3); min-height: 44px; color: inherit; text-decoration: none; border-radius: var(--radius-control); font-family: var(--font-story); overflow-wrap: anywhere; }
-  .sidebar a[aria-current] { background: var(--color-cloth-tint); font-weight: 600; }
+  .sidebar a { display: block; padding: 10px var(--space-3); min-height: 44px; color: var(--color-ink-soft); text-decoration: none; border-radius: var(--radius-control); font-family: var(--font-story); overflow-wrap: anywhere; }
+  .sidebar a[aria-current] { background: var(--color-paper); color: var(--color-ink); font-weight: 600; }
+  @media (hover: hover) { .sidebar a:hover { color: var(--color-cloth); } }
   .compactBar { display: none; }
 }
 .versions { display: grid; gap: var(--space-4); }
 @media (min-width: 600px) { .versions { grid-template-columns: 1fr 1fr; } }
 .version { min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-.version > div { max-height: 240px; overflow: auto; border: var(--border-line); padding: var(--space-3); font: var(--text-small); font-family: var(--font-story); white-space: pre-line; overflow-wrap: anywhere; }
+.version > div { max-height: 240px; overflow: auto; border: var(--border-line); border-radius: var(--radius-control); padding: var(--space-3); font: var(--text-small); font-family: var(--font-story); white-space: pre-line; overflow-wrap: anywhere; }
 
 /* Convert */
 .convert { display: grid; gap: var(--space-6); }
@@ -67,3 +70,4 @@
 @media (min-width: 1024px) { .convert { grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-7); } .convertCover { display: block; } }
 .backLink { display: inline-flex; align-items: center; min-height: 44px; gap: var(--space-1); text-decoration: none; }
 .sidebar > a { font-family: inherit; }
+.sidebar ol { border-top: var(--border-line); margin-top: var(--space-2); padding-top: var(--space-2); }

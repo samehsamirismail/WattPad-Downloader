@@ -3,6 +3,7 @@ import {
   Ban, Check, CircleAlert, CircleCheck, Clock, ClockAlert, Info, LoaderCircle, TriangleAlert,
 } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
+import { bindingOf } from '@app/shared/tokens'
 import type { ConversionStatus } from '@app/shared/schemas'
 import css from './ui.module.css'
 
@@ -88,15 +89,16 @@ export const PlaceholderRows = ({ count = 4 }: { count?: number }) => (
   </div>
 )
 
-export function Cover({ title, author, language, size, src, onCloth }: {
-  title: string; author: string; language: 'en' | 'ar'; size: 'small' | 'medium' | 'large'; src?: string | null; onCloth?: boolean
+/** `storyId` picks the cloth that the story's file also gets. */
+export function Cover({ storyId, title, author, language, size, src }: {
+  storyId?: string | undefined; title: string; author: string; language: 'en' | 'ar'; size: 'medium' | 'large' | 'fill'; src?: string | null
 }) {
   return (
-    <div aria-hidden className={cx(css.cover, css[size], language === 'ar' ? css.rtl : css.ltr, onCloth && css.onCloth)}>
+    <div aria-hidden className={cx(css.cover, css[size], css[`binding${storyId ? bindingOf(storyId) : 0}`], language === 'ar' ? css.rtl : css.ltr, title.length > 45 && css.longTitle)}>
       {src
         // A private image from our own API, so the image optimizer must not see it.
         ? <img src={src} alt="" /> 
-        : size !== 'small' && <div className={css.coverText} lang={language}><b dir="auto">{title}</b><span dir="auto">{author}</span></div>}
+        : <div className={css.coverText} lang={language}><b dir="auto">{title}</b><span dir="auto">{author}</span></div>}
     </div>
   )
 }

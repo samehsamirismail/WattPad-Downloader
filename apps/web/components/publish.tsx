@@ -50,7 +50,7 @@ function PublishForm({ story }: { story: Story }) {
   const { title, authorName } = form.values
   return (
     <div className={css.convert}>
-      <div className={css.convertCover}><Cover size="large" title={title || 'Title'} author={authorName || 'Author'} language={story.language} src={coverSrc(story)} /></div>
+      <div className={css.convertCover}><Cover storyId={story.id} size="large" title={title || 'Title'} author={authorName || 'Author'} language={story.language} src={coverSrc(story)} /></div>
       <form className={css.form} noValidate onSubmit={(e) => void form.submit(e)}>
         <p>Anyone can read a published story, without an account. You can take it down whenever you want.</p>
         <FormSummary form={form} />
