@@ -8,11 +8,13 @@ fi
 unset SUPABASE_ACCESS_TOKEN SMTP_PASSWORD
 worker_url=${WORKER_DATABASE_URL:?is missing}
 unset WORKER_DATABASE_URL
+echo 'Starting the website and the worker'
 (cd /site/apps/web && exec node node_modules/next/dist/bin/next start --hostname 0.0.0.0 --port "${PORT:-3000}") & web=$!
 (cd /app/apps/worker && DATABASE_URL=$worker_url exec node --conditions=react-server src/main.ts) & worker=$!
 trap 'kill -TERM $web $worker 2>/dev/null' TERM INT
 wait -n
 code=$?
+echo "One part stopped with code $code, so the container stops"
 kill -TERM $web $worker 2>/dev/null
 wait
 exit $code
