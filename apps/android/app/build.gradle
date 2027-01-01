@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+// Only the person who publishes the app has this file. Without it, release builds come out unsigned.
+def signing = new Properties()
+def signingFile = file(System.getenv('KEYSTORE_PROPERTIES') ?: rootProject.file('keystore.properties'))
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace = 'io.github.samehsamirismail.samirbookstore'
+    compileSdk = 36
+    defaultConfig {
+        applicationId = 'io.github.samehsamirismail.samirbookstore'
+        minSdk = 29 // Android 10, as in the PRD
+        targetSdk = 36
+        versionCode = 1
+        versionName = '0.1.0'
+        buildConfigField 'String', 'SITE_URL', "\"${siteUrl}\""
+    }
+    buildFeatures { buildConfig = true }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    if (signingFile.exists()) {
+        signingConfigs {
+            release {
+                storeFile = new File(signingFile.parentFile, signing.storeFile)
+                storePassword = signing.storePassword
+                keyAlias = signing.keyAlias
+                keyPassword = signing.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig = signingConfigs.findByName('release')
+        }
+    }
+    lint { warningsAsErrors = true; disable 'GradleDependency', 'AndroidGradlePluginVersion', 'OldTargetApi', 'ReportShortcutUsage' }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2' }

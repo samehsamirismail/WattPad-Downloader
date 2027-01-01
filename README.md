@@ -20,13 +20,14 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 - An editor that saves by itself, keeps text through a lost connection, and asks what to do when two devices changed the same chapter
 - EPUB files that pass EPUBCheck, and PDF files in A4 or A5 with page numbers and bookmarks
 - Copyright reports, and admin pages to review them, block stories and suspend users
+- An [Android app](#android-app) that opens the website full screen, with file picking and downloads that are not tested yet
 
 ## What is still open
 
-- The website is not online yet. It runs on your own computer, and the hosting steps in [SETUP.md](SETUP.md) have not been tried with real accounts.
+- The website is not online yet. It runs on your own computer, and the hosting steps in [SETUP.md](SETUP.md) have not been tried with real accounts. Until then, the Android app needs that computer running on the same Wi-Fi.
 - Facebook and Apple sign-in are built but need developer accounts. Facebook was tested against a stand-in, and Apple has not been tested.
 - Text message sign-in needs an SMS provider. On your own computer, test messages arrive in the local mailbox instead.
-- The iPhone and Android apps are not built.
+- The iPhone app is not built.
 - The terms and privacy pages are drafts that need legal review.
 
 ## Screenshots
@@ -65,6 +66,14 @@ These show the website running on a local computer with the sample stories from 
 
 ![Convert tab with EPUB and PDF choices and two finished files to download](docs/screenshots/convert.png)
 
+## Android app
+
+[Download the APK](https://github.com/samehsamirismail/WattPad-Downloader/raw/main/apps/android/samir-bookstore-0.1.0.apk) on a phone with Android 10 or later and open the file. Android asks you to allow installs from your browser, because the app does not come from Google Play.
+
+The app opens the website and does not work without it. Until the website is online, the phone must be on the same Wi-Fi as a computer running the site. The [Android guide](apps/android/README.md) has the steps.
+
+An earlier build opened the home page on a simulated Android 11 phone. Sign-in, file upload, downloads and real phones have not been tested in the app.
+
 ## Run it on your computer
 
 You need [Node.js 24](https://nodejs.org), [Docker](https://docs.docker.com/get-docker/) (running) and Git.
@@ -99,6 +108,7 @@ To stop, press Ctrl+C and run `pnpm db:stop`. Your data is kept.
 |---|---|
 | `apps/web` | Next.js website and API |
 | `apps/worker` | Reads uploads and makes the EPUB and PDF files |
+| `apps/android` | Android app that shows the website |
 | `apps/ops` | Database migration, nightly backup and restore |
 | `packages/core` | Server code: data access, sign-in, limits, email. Never imported by the browser. |
 | `packages/shared` | Schemas, API client and design values that the browser may use |
