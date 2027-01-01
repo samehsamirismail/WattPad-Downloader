@@ -58,6 +58,28 @@ describe('one user cannot reach another', () => {
     await expect(as(b, `insert into app.jobs (kind, owner_id, story_id, params, max_attempts) values ('convert', $2, $1, '{}', 2)`, [ids[a], b])).rejects.toThrow(/foreign key/)
   })
 })
+test('a story is public only while it is published, not blocked, and its writer is in good standing', async () => {
+  const seen = async () => [(await as(b, 'select * from app.public_stories where id = $1', [ids[a]])).rowCount,
+    (await as(null, 'select * from app.public_chapters where story_id = $1', [ids[a]])).rowCount]
+  await as(a, `insert into app.published_chapters (id, story_id, owner_id, position, title, html, word_count, version) values ($1, $2, $3, 1, 'c', '', 1, 1)`, [randomUUID(), ids[a], a])
+  expect(await seen()).toEqual([0, 0])
+  await expect(as(a, 'update app.stories set published_at = now() where id = $1', [ids[a]])).rejects.toThrow(/published_by_author/)
+  await as(a, `update app.stories set published_at = now(), rights_choice = 'author' where id = $1`, [ids[a]])
+  expect(await seen()).toEqual([1, 1])
+  // Publishing opens the views and nothing else.
+  expect((await as(b, 'select * from app.stories where id = $1', [ids[a]])).rowCount).toBe(0)
+  expect((await as(b, 'select * from app.published_chapters')).rowCount).toBe(0)
+  await sql('update app.stories set blocked_at = now() where id = $1', [ids[a]])
+  expect(await seen()).toEqual([0, 0])
+  await sql('update app.stories set blocked_at = null where id = $1', [ids[a]])
+  for (const status of ['suspended', 'deleting']) {
+    await sql('update app.profiles set status = $2 where user_id = $1', [a, status])
+    expect(await seen()).toEqual([0, 0])
+  }
+  await sql(`update app.profiles set status = 'active' where user_id = $1`, [a])
+  expect(await seen()).toEqual([1, 1])
+  await as(a, 'update app.stories set published_at = null where id = $1', [ids[a]])
+})
 describe('the API login has the least access it needs', () => {
   test.each([
     ['its own role', `update app.profiles set role = 'admin'`],

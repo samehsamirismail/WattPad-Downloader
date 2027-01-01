@@ -21,6 +21,8 @@ const config: NextConfig = {
       { key: 'Content-Security-Policy', value: "default-src 'none'; frame-ancestors 'none'" },
       { key: 'Cache-Control', value: 'private, no-store' },
     ] },
+    // Short and never shared, so a story that is taken down disappears soon.
+    { source: '/api/v1/published/:id/cover', headers: [{ key: 'Cache-Control', value: 'private, max-age=600' }] },
   ],
 }
 export default config

@@ -105,6 +105,11 @@ export const StoryCreate = z.object({
   rights: RightsChoice.nullable().default(null),
 })
 export const StoryUpdate = z.object(storyFields).partial()
+/** A story and its first chapter in one step, from a few words or from nothing. */
+export const QuickStart = z.object({
+  title: line(200, 0).default(''), text: paragraph(20_000).default(''), language: Language.optional(),
+})
+export type QuickStart = z.input<typeof QuickStart>
 export const RightsUpdate = z.object({ choice: RightsChoice })
 export const LibraryQuery = z.object({
   q: z.string().trim().max(200).default(''),
@@ -117,7 +122,7 @@ export type ConversionStatus = z.infer<typeof ConversionStatus>
 export const StoryItem = z.object({
   id: Id, title: z.string(), authorName: z.string(), language: Language, coverVersion: z.string().nullable(),
   chapterCount: z.number(), updatedAt: z.string(), blocked: z.boolean(),
-  latestFile: ConversionStatus.nullable(),
+  latestFile: ConversionStatus.nullable(), published: z.boolean(),
 })
 export type StoryItem = z.infer<typeof StoryItem>
 export const StoryList = z.object({
@@ -131,6 +136,9 @@ export const Story = z.object({
   rights: z.object({ choice: RightsChoice, at: z.string() }).nullable(),
   rightsLocked: z.boolean(),
   blockedReason: z.string().nullable(),
+  publishedAt: z.string().nullable(),
+  /** True when the chapters differ from the copy that readers see. */
+  unpublishedChanges: z.boolean(),
   chapterCount: z.number(), wordCount: z.number(), updatedAt: z.string(),
 })
 export type Story = z.infer<typeof Story>

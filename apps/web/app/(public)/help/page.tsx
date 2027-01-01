@@ -6,10 +6,12 @@ import { contactAddress } from '@/lib/contact'
 export const metadata: Metadata = { title: 'Help' }
 
 export default function Page() {
-  return <Document title="Help" updated="2026-12-30"
+  return <Document title="Help" updated="2027-01-01"
     intro={<p>Can&apos;t find the answer? Write to <a href={`mailto:${contactAddress()}`}>{contactAddress()}</a>.</p>}
     sections={[
       ['link', "Why can't I paste a Wattpad link?", <p key="1">We never open Wattpad. Copy the text of your chapters, or save them as a document, and add them yourself. The link field in the story details is only a note for you.</p>],
+      ['write', 'How do I start a new story?', <p key="1">Press &quot;Start writing&quot;. An empty page opens and saves by itself. You can name the story and the chapter later.</p>],
+      ['publish', 'Who can read my story?', <p key="1">Only you, until you publish it on the Publish page of the story. Then anyone can read it without an account. Later changes to the chapters stay private until you publish them. Taking a story down removes it for everyone else.</p>],
       ['add', 'How do I add chapters?', <p key="1">Open the story, go to Chapters, and choose &quot;Paste text&quot; for one chapter or &quot;Upload a file&quot; for several. We read DOCX, TXT and HTML files up to 10 MB. If the file has chapter headings, we suggest how to split it and you can change that before anything is saved.</p>],
       ['format', 'What formatting is kept?', <p key="1">Paragraphs, headings, bold, italic and scene breaks. Images, colors and fonts are left out.</p>],
       ['choose', 'Should I choose EPUB or PDF?', <p key="1">Choose EPUB for a phone, tablet or e-reader, where the text adjusts to the screen. Choose PDF for printing or marking up.</p>],

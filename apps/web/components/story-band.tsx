@@ -19,6 +19,7 @@ export function StoryBand({ story: s, wide }: { story: Story; wide?: boolean }) 
             <NavLink href={`/stories/${s.id}/details`}>Details</NavLink>
             <NavLink href={`/stories/${s.id}/chapters`}>Chapters</NavLink>
             <NavLink href={`/stories/${s.id}/convert`}>Convert</NavLink>
+            <NavLink href={`/stories/${s.id}/publish`}>Publish</NavLink>
           </nav>
         </div>
       </div>

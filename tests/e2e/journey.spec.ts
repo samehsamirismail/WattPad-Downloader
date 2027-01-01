@@ -4,6 +4,7 @@ import { codeFor, makeAdmin, newEmail, ORIGIN, PASSWORD, Visitor } from '../supp
 
 /** Automated accessibility rules, no sideways scrolling at any width, and one main heading (DESIGN 11 and 12). */
 async function sound(page: Page) {
+  await expect(page).toHaveTitle(/./) // Next.js sends the title a moment after the page.
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`), page.url()).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `sideways scroll on ${page.url()}`).toBeLessThanOrEqual(0)
@@ -27,7 +28,7 @@ const enter = async (page: Page, v: Visitor) => page.context().addCookies([...v.
 const saved = (page: Page) => expect(page.getByRole('group', { name: 'Formatting' }).getByText('Saved', { exact: true })).toBeVisible()
 
 test('public pages', async ({ page }) => {
-  for (const path of ['/', '/sign-in', '/sign-up', '/reset-password', '/report', '/terms', '/privacy', '/help', '/delete-account', '/nothing-here']) {
+  for (const path of ['/', '/sign-in', '/sign-up', '/reset-password', '/report', '/terms', '/privacy', '/help', '/read', '/delete-account', '/nothing-here']) {
     await page.goto(path)
     await sound(page)
   }
@@ -50,7 +51,7 @@ test('from a new account to a downloaded book', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'You have no stories yet' })).toBeVisible()
   await sound(page)
 
-  await page.getByRole('link', { name: 'New story' }).click()
+  await page.getByRole('link', { name: 'Bring in a story' }).click()
   await page.getByLabel('Title').fill('حارسة البحر')
   await page.getByLabel('Author name').fill('سلمى نور')
   await page.getByLabel('Arabic').check()
@@ -86,6 +87,94 @@ test('from a new account to a downloaded book', async ({ page }) => {
   await sound(page)
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download EPUB' }).click()])
   expect(file.suggestedFilename()).toBe('حارسة البحر.epub')
+})
+
+test('a page started on the home page is published, read, changed and taken down', async ({ page, browser }) => {
+  const email = newEmail()
+  await page.goto('/')
+  await page.getByLabel('Story title').fill('The zebrafish pond')
+  await page.getByLabel('First page').fill('It was <b>quiet</b>.\nThen it was not.')
+  await sound(page)
+  await page.getByRole('button', { name: 'Keep writing' }).click()
+  await page.waitForURL('**/sign-up')
+  await expect(page.getByText('waiting in this tab')).toBeVisible()
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
+  await page.getByLabel('I am 18 or older').check()
+  await page.getByLabel(/I accept the/).check()
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await page.getByLabel('Code').fill(await codeFor(email))
+  await page.waitForURL(/\/chapters\/.+/)
+  const text = page.getByRole('textbox', { name: 'Chapter text' })
+  await expect(text.locator('p')).toHaveText(['It was <b>quiet</b>.', 'Then it was not.'])
+  const editor = page.url()
+
+  await page.getByRole('link', { name: 'Publish' }).filter({ visible: true }).click()
+  await expect(page.getByLabel('Title')).toHaveValue('The zebrafish pond')
+  await sound(page)
+  await page.getByRole('button', { name: 'Publish story' }).click()
+  await expect(page.getByText('fields need another look').or(page.getByText('Fill in this field.')).first()).toBeVisible()
+  await page.getByLabel('Author name').fill('Zed')
+  await page.getByLabel('I wrote this story').check()
+  await page.getByRole('button', { name: 'Publish story' }).click()
+  await expect(page.getByText('Anyone with this address can read it.')).toBeVisible()
+  await sound(page)
+  const address = await page.getByText(/^http.*\/read\//).innerText()
+
+  const other = await browser.newContext({ viewport: page.viewportSize() })
+  const reader = await other.newPage()
+  await reader.goto(address)
+  await expect(reader.getByRole('heading', { level: 1 })).toHaveText('The zebrafish pond')
+  await sound(reader)
+  await reader.getByRole('link', { name: 'Start reading' }).click()
+  await expect(reader.getByText('Then it was not.')).toBeVisible()
+  await sound(reader)
+  const chapter = reader.url()
+  await reader.goto(address)
+  await reader.getByRole('link', { name: 'Report this story' }).click()
+  await expect(reader.getByLabel('Your work')).toHaveValue(new RegExp(address))
+
+  await page.goto(editor)
+  await text.click()
+  await page.keyboard.press('ControlOrMeta+End')
+  await page.keyboard.type(' A private thought.')
+  // Leaving at once still saves, and the next page knows about it.
+  await page.getByRole('link', { name: 'Publish' }).filter({ visible: true }).click()
+  await expect(page.getByRole('button', { name: 'Publish changes' })).toBeVisible()
+  await reader.goto(chapter)
+  await expect(reader.getByText('Then it was not.')).toBeVisible()
+  await expect(reader.getByText('private thought')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Publish changes' }).click()
+  await expect(page.getByText('Readers see your latest chapters.')).toBeVisible()
+  await reader.goto(chapter)
+  await expect(reader.getByText('private thought')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Take down story' }).click()
+  await sound(page)
+  await page.getByRole('dialog').getByRole('button', { name: 'Take down story' }).click()
+  await expect(page.getByRole('button', { name: 'Publish story' })).toBeVisible()
+  await reader.goto(chapter)
+  await expect(reader.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  await other.close()
+})
+
+test('one press opens an empty page, and a second press opens the same one', async ({ page }) => {
+  await signedIn(page)
+  const write = page.getByRole('button', { name: /^(Write|Start writing)$/ }).filter({ visible: true }).first()
+  await page.goto('/library')
+  await write.click()
+  await page.waitForURL(/\/chapters\/.+/)
+  const first = page.url()
+  await expect(page.getByRole('textbox', { name: 'Chapter text' })).toBeFocused()
+  await sound(page)
+  await page.goto('/library')
+  await write.click()
+  await page.waitForURL(first)
+  await page.keyboard.type('Something')
+  await saved(page)
+  await page.goto('/library')
+  await write.click()
+  await page.waitForURL((u) => /\/chapters\/.+/.test(u.pathname) && u.href !== first)
 })
 
 test('chapters: upload, review, rename, move and delete, by keyboard and menu', async ({ page }) => {

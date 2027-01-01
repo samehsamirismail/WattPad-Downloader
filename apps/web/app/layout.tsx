@@ -8,10 +8,10 @@ import { PRODUCT_NAME } from '@app/shared/limits'
 import { Providers } from '@/components/providers'
 
 export const metadata: Metadata = {
-  title: { default: `${PRODUCT_NAME}: turn your chapters into a book file`, template: `%s | ${PRODUCT_NAME}` },
-  description: 'Add your chapters once and get a clean EPUB or PDF, with a cover and table of contents.',
+  title: { default: `${PRODUCT_NAME}: write, publish and download stories`, template: `%s | ${PRODUCT_NAME}` },
+  description: 'Write stories, publish them for anyone to read, and download them as EPUB or PDF books.',
 }
-export const viewport: Viewport = { themeColor: '#0B4F5C' }
+export const viewport: Viewport = { themeColor: '#0B4F5C', interactiveWidget: 'resizes-content', viewportFit: 'cover' }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   await headers() // every page is rendered on request, because its nonce changes each time

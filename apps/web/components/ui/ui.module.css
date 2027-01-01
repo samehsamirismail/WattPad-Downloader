@@ -81,7 +81,7 @@ textarea.input { resize: vertical; field-sizing: content; min-height: calc(4 * 1
 .status { display: inline-flex; align-items: center; gap: var(--space-1); font: var(--text-small); font-weight: 500; white-space: nowrap; }
 .toneSoft { color: var(--color-ink-soft); } .toneCloth { color: var(--color-cloth); }
 .toneSuccess { color: var(--color-success); } .toneError { color: var(--color-error); }
-.toasts { position: fixed; z-index: 40; inset-inline: var(--space-4); bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); display: grid; gap: var(--space-2); justify-items: center; pointer-events: none; }
+.toasts { position: fixed; z-index: 40; inset-inline: var(--space-4); bottom: calc(var(--space-4) + max(var(--bottom-bar), env(safe-area-inset-bottom))); display: grid; gap: var(--space-2); justify-items: center; pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: center; gap: var(--space-3); background: var(--color-paper); box-shadow: var(--shadow-overlay); border: var(--border-line); border-radius: var(--radius-overlay); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); min-height: 44px; }
 @media (min-width: 1024px) { .toasts { justify-items: start; inset-inline: var(--space-6); } }
 

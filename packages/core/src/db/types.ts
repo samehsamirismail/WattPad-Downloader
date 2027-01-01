@@ -89,6 +89,36 @@ export interface Profiles {
   user_id: string;
 }
 
+export interface PublicChapters {
+  html: string | null;
+  id: string | null;
+  position: number | null;
+  story_id: string | null;
+  title: string | null;
+  word_count: number | null;
+}
+
+export interface PublicStories {
+  author_name: string | null;
+  cover_path: string | null;
+  description: string | null;
+  id: string | null;
+  language: string | null;
+  published_at: Timestamp | null;
+  title: string | null;
+}
+
+export interface PublishedChapters {
+  html: string;
+  id: string;
+  owner_id: string;
+  position: number;
+  story_id: string;
+  title: string;
+  version: number;
+  word_count: number;
+}
+
 export interface RateLimits {
   count: Generated<number>;
   key: string;
@@ -146,6 +176,7 @@ export interface Stories {
   id: Generated<string>;
   language: string;
   owner_id: string;
+  published_at: Timestamp | null;
   reference_url: string | null;
   rights_at: Timestamp | null;
   rights_choice: string | null;
@@ -167,6 +198,9 @@ export interface DB {
   deleted_users: DeletedUsers;
   jobs: Jobs;
   profiles: Profiles;
+  public_chapters: PublicChapters;
+  public_stories: PublicStories;
+  published_chapters: PublishedChapters;
   rate_limits: RateLimits;
   reports: Reports;
   sessions: Sessions;

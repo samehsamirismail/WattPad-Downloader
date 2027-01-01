@@ -13,3 +13,7 @@ export function writeDraft(userId: string, chapterId: string, draft: Draft): voi
 export const dropDraft = (userId: string, chapterId: string) => localStorage.removeItem(key(userId, chapterId))
 export const draftKeys = () => Object.keys(localStorage).filter((k) => k.startsWith('draft:'))
 export const dropAllDrafts = () => { for (const k of draftKeys()) localStorage.removeItem(k) }
+
+/** The server drops empty paragraphs and the spaces around a paragraph, so those don't make two versions differ. */
+const tidy = (html: string) => html.replace(/(<(?:p|h2)>)\s+/g, '$1').replace(/\s+(<\/(?:p|h2)>)/g, '$1').replace(/<(p|h2)><\/\1>/g, '')
+export const sameText = (a: { title: string; html: string }, b: { title: string; html: string }) => a.title === b.title && tidy(a.html) === tidy(b.html)

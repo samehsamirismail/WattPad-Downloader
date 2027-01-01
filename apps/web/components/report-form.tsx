@@ -11,10 +11,10 @@ import { useToast } from './ui/overlay.tsx'
 import { PageTitle } from './ui/page.tsx'
 
 /** S11, for anyone, without an account (FR37). */
-export function ReportForm() {
+export function ReportForm({ about = '' }: { about?: string }) {
   const toast = useToast()
   const [reference, setReference] = useState<string | null>(null)
-  const form = useForm(ReportCreate, { name: '', email: '', description: '', goodFaith: false }, async (v) => {
+  const form = useForm(ReportCreate, { name: '', email: '', description: about, goodFaith: false }, async (v) => {
     setReference((await api<{ reference: string }>('POST', '/reports', v)).reference)
     window.scrollTo(0, 0)
   })
@@ -23,7 +23,7 @@ export function ReportForm() {
       <p>Keep this reference number:</p>
       <div className="bar"><strong className="reference">{reference}</strong>
         <Button onClick={() => void navigator.clipboard.writeText(reference).then(() => toast('Reference number copied'))}><Copy size={20} aria-hidden />Copy</Button></div>
-      <p>We read every report. If we need more details, we write to the email you gave. If the claim is right, we block the story so it can&apos;t be converted or downloaded.</p>
+      <p>We read every report. If we need more details, we write to the email you gave. If the claim is right, we block the story so nobody can read, convert or download it here.</p>
     </div>
   }
   return (

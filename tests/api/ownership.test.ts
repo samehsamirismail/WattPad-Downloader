@@ -9,7 +9,7 @@ const body = {
 }
 const ROUTES: [method: string, path: string, body?: unknown][] = [
   ['GET', '/stories/:story'], ['PATCH', '/stories/:story', body.story], ['DELETE', '/stories/:story'],
-  ['PUT', '/stories/:story/rights', { choice: 'author' }],
+  ['PUT', '/stories/:story/rights', { choice: 'author' }], ['PUT', '/stories/:story/publication'], ['DELETE', '/stories/:story/publication'],
   ['GET', '/stories/:story/chapters'], ['POST', '/stories/:story/chapters', { title: 'x' }], ['PUT', '/stories/:story/chapters/order', body.order],
   ['GET', '/stories/:story/cover'], ['DELETE', '/stories/:story/cover'],
   ['GET', '/stories/:story/conversions'], ['POST', '/stories/:story/conversions', { format: 'epub' }],
@@ -52,7 +52,7 @@ test('the lists above name every route that has an ID', () => {
   const listed = new Set([...ROUTES, ...ADMIN].map(([, p]) => shape(p)))
   const missing = files.map((f) => shape(`/${f.replace(/\\/g, '/').replace('/route.ts', '').replace(/\[\w+\]/g, '[]')}`))
     .filter((f) => (f.includes('[]') || f.startsWith('/admin')) && !listed.has(f))
-  expect(missing.sort()).toEqual(['/downloads/[]', '/stories/[]/imports']) // both are tested on their own
+  expect(missing.sort()).toEqual(['/downloads/[]', '/published/[]/cover', '/stories/[]/imports']) // these are tested on their own
 })
 
 test('a stranger gets "not found" on every one, and nothing changes', async () => {

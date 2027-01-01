@@ -3,11 +3,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { EditorContent, useEditor, useEditorState, type Editor } from '@tiptap/react'
 import { Asterisk, Bold, ChevronLeft, Heading2, Italic, Redo2, Undo2 } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError } from '@app/shared/api-client'
 import { countImages, editorExtensions } from '@app/shared/editor'
 import type { Chapter, ChapterItem, Language } from '@app/shared/schemas'
-import { dropDraft, readDraft, writeDraft } from '@/lib/drafts'
+import { dropDraft, readDraft, sameText, writeDraft } from '@/lib/drafts'
 import { readPasted } from '@/lib/paste'
 import { Button, IconButton, Name, Notice, PlaceholderRows, plural, Status } from './ui/basic.tsx'
 import { Dialog, DialogActions } from './ui/overlay.tsx'
@@ -50,6 +51,8 @@ function Sheet({ storyId, userId, chapter, language, chapters }: Props & { chapt
   })
   const { status, error, spoken, conflict, changed, resolve } = useAutosave({ userId, chapter, editor, title, setTitle })
   const save = (t: string) => { setTitle(t); changed(t) }
+  // An empty chapter is there to be written, so typing can start at once.
+  useEffect(() => { if (editor && !chapter.html) editor.commands.focus('end') }, [editor, chapter.html])
   // The chapter list and the story totals are out of date after leaving.
   useEffect(() => () => { void client.invalidateQueries({ queryKey: ['chapters', storyId] }) }, [client, storyId])
 
@@ -57,17 +60,19 @@ function Sheet({ storyId, userId, chapter, language, chapters }: Props & { chapt
   const near = (c: ChapterItem | undefined, label: string) =>
     c && <Link href={`/stories/${storyId}/chapters/${c.id}`}>{label}:&nbsp;<Name>{c.title}</Name></Link>
   return (
-    <div className={css.editorLayout}>
+    <div className={css.editorLayout} data-editor>
       <div className={css.editorColumns}>
         <nav className={css.sidebar} aria-label="Chapters">
           <Link href={`/stories/${storyId}/chapters`}>All chapters</Link>
+          <Link href={`/stories/${storyId}/publish`}>Publish</Link>
           <ol>{chapters.map((c) => <li key={c.id}>
-            <Link href={`/stories/${storyId}/chapters/${c.id}`} aria-current={c.id === chapter.id ? 'page' : undefined} lang={language}>
+            <Link prefetch={false} href={`/stories/${storyId}/chapters/${c.id}`} aria-current={c.id === chapter.id ? 'page' : undefined} lang={language}>
               <Name>{c.id === chapter.id ? title || c.title : c.title}</Name></Link></li>)}</ol>
         </nav>
         <main id="main">
           <PageTitle className="visually-hidden">{`Edit ${chapter.title}`}</PageTitle>
-          <div className={css.compactBar}><Link className={css.backLink} href={`/stories/${storyId}/chapters`}><ChevronLeft size={20} strokeWidth={1.75} aria-hidden />Chapters</Link></div>
+          <div className={css.compactBar}><Link className={css.backLink} href={`/stories/${storyId}/chapters`}><ChevronLeft size={20} strokeWidth={1.75} aria-hidden />Chapters</Link>
+            <Link className={css.backLink} href={`/stories/${storyId}/publish`}>Publish</Link></div>
           <Toolbar editor={editor}>
             {status === 'unsaved' ? <Status is="unsaved" label="Not saved. We'll keep trying." /> : <Status is={status} />}
           </Toolbar>
@@ -97,6 +102,7 @@ function Sheet({ storyId, userId, chapter, language, chapters }: Props & { chapt
 function useAutosave({ userId, chapter, editor, title, setTitle }: {
   userId: string; chapter: Chapter; editor: Editor | null; title: string; setTitle: (t: string) => void
 }) {
+  const router = useRouter()
   const [status, setStatus] = useState<Saving>('saved')
   const [error, setError] = useState<unknown>(null)
   // Only a failure and the first save after it are spoken (DESIGN 12.2).
@@ -123,6 +129,10 @@ function useAutosave({ userId, chapter, editor, title, setTitle }: {
     try {
       const saved = await api<Chapter>('PATCH', `/chapters/${chapter.id}`, {
         version: s.version, ...(now.html !== s.saved.html && { html: now.html }), ...((now.title !== s.saved.title || now.html === s.saved.html) && { title: now.title }),
+      }).catch((e: unknown) => {
+        // An earlier save whose answer never arrived looks like another device, with the same text.
+        if (e instanceof ApiError && e.code === 'CHAPTER_CONFLICT' && sameText(now, e.details as Chapter)) return e.details as Chapter
+        throw e
       })
       s.version = saved.version
       s.saved = now
@@ -155,6 +165,7 @@ function useAutosave({ userId, chapter, editor, title, setTitle }: {
     if (newTitle !== undefined) state.current.title = newTitle
     state.current.dirty = true
     keep()
+    setStatus((was) => (was === 'saved' ? 'saving' : was))
     if (!state.current.stopped) plan(SAVE_AFTER)
   }
   useEffect(() => { saveRef.current = save })
@@ -164,7 +175,7 @@ function useAutosave({ userId, chapter, editor, title, setTitle }: {
     if (!editor) return
     const s = state.current
     const draft = readDraft(userId, chapter.id)
-    const same = draft && draft.html === chapter.html && draft.title === chapter.title
+    const same = draft && sameText(draft, chapter)
     if (same) dropDraft(userId, chapter.id)
     else if (draft) {
       if (draft.version === chapter.version) {
@@ -181,7 +192,8 @@ function useAutosave({ userId, chapter, editor, title, setTitle }: {
     document.addEventListener('visibilitychange', flush)
     return () => {
       document.removeEventListener('visibilitychange', flush)
-      void saveRef.current()
+      // The next page may have loaded before this save, so it loads again.
+      if (s.dirty) void saveRef.current().then(() => router.refresh())
       clearTimeout(s.timer)
     }
     // Once per chapter: the editor is made once and the chapter is never reloaded while open.

@@ -18,7 +18,7 @@ export default function Page() {
       <li>Reports of misuse, with the name and email of the person who sent them</li>
     </ul>],
     ['why', 'Why we use it', <p key="1">We use this data to sign you in, make your files, answer reports and keep the service secure. We never use your stories for advertising, analytics or AI training, and we do not sell your data.</p>],
-    ['who', 'Who can see it', <><p key="1">Only you can open your stories and files. An administrator can open a story only from an open misuse report and after writing a reason, and every such view is logged.</p>
+    ['who', 'Who can see it', <><p key="1">Only you can open your files and the stories you have not published. Anyone can read a story you publish, with its title, author name, cover and description. We don&apos;t show your email or mobile number with it. An administrator can open an unpublished story only from an open misuse report and after writing a reason, and every such view is logged.</p>
       <p>These companies process data for us: Supabase (accounts, database and files), Render (the website and file making), Resend (email), Amazon Web Services (encrypted backups), and Facebook or Apple if you sign in with them. An SMS company will be added here if sign-in by text message is switched on.</p></>],
     ['where', 'Where it is kept', <p key="1">The planned location for the database, files and website is Frankfurt, Germany. This section must be confirmed before the service opens.</p>],
     ['long', 'How long we keep it', <ul key="1">

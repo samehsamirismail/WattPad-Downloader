@@ -1,0 +1,30 @@
+.shelf { display: grid; gap: var(--space-6) var(--space-7); }
+.item { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.about { min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.itemLink { color: inherit; text-decoration: none; }
+.itemLink::after { content: ''; position: absolute; inset: 0; }
+@media (hover: hover) { .itemLink:hover { color: var(--color-cloth); } }
+.blurb { font: var(--text-small); font-family: var(--font-story); margin-top: var(--space-1); }
+@media (min-width: 760px) { .shelf { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .shelf { grid-template-columns: repeat(3, 1fr); } }
+
+.band { background: var(--color-cloth); color: var(--color-paper); --focus: var(--color-paper); }
+.bandIn { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: end; max-width: calc(var(--width-list) + 2 * var(--space-4)); margin-inline: auto; padding: var(--space-4) var(--space-4) var(--space-5); }
+.bandIn a { color: var(--color-paper); }
+.bandText { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.bandSoft { color: var(--color-on-cloth-soft); font: var(--text-small); }
+@media (min-width: 600px) { .bandIn { gap: var(--space-5); padding: var(--space-6) var(--space-5); max-width: calc(var(--width-list) + 2 * var(--space-5)); } }
+@media (min-width: 1024px) { .bandIn { padding-inline: var(--space-6); max-width: calc(var(--width-list) + 2 * var(--space-6)); } }
+.description { font: var(--story-body); white-space: pre-line; overflow-wrap: anywhere; max-width: 65ch; }
+.description:lang(ar) { font: var(--story-body-ar); }
+
+.chapter { display: flex; flex-direction: column; gap: var(--space-5); }
+.chapterTop { display: flex; align-items: center; min-height: 44px; }
+.chapter a { overflow-wrap: anywhere; }
+.chapterTitle { font: var(--story-title-compact); overflow-wrap: anywhere; }
+.chapterTitle:lang(ar) { font: var(--story-title-compact-ar); }
+.text { overflow-wrap: break-word; }
+/* Each paragraph finds its own direction, as it does in the editor. */
+.text p, .text h2 { unicode-bidi: plaintext; text-align: start; }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); border-top: var(--border-line); padding-top: var(--space-5); }
+@media (min-width: 600px) { .chapterTitle { font: var(--story-title); } .chapterTitle:lang(ar) { font: var(--story-title-ar); } }
