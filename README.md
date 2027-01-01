@@ -20,7 +20,7 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 - An editor that saves by itself, keeps text through a lost connection, and asks what to do when two devices changed the same chapter
 - EPUB files that pass EPUBCheck, and PDF files in A4 or A5 with page numbers and bookmarks
 - Copyright reports, and admin pages to review them, block stories and suspend users
-- An [Android app](apps/android/README.md) that opens the website full screen, picks files from the phone and saves finished books to Downloads
+- An [Android app](#android-app) that opens the website full screen, with file picking and downloads that are not tested yet
 
 ## What is still open
 
@@ -65,6 +65,14 @@ These show the website running on a local computer with the sample stories from 
 ### Convert and download
 
 ![Convert tab with EPUB and PDF choices and two finished files to download](docs/screenshots/convert.png)
+
+## Android app
+
+[Download the APK](https://github.com/samehsamirismail/WattPad-Downloader/raw/main/apps/android/samir-bookstore-0.1.0.apk) on a phone with Android 10 or later and open the file. Android asks you to allow installs from your browser, because the app does not come from Google Play.
+
+The app opens the website and does not work without it. Until the website is online, the phone must be on the same Wi-Fi as a computer running the site. The [Android guide](apps/android/README.md) has the steps.
+
+An earlier build opened the home page on a simulated Android 11 phone. Sign-in, file upload, downloads and real phones have not been tested in the app.
 
 ## Run it on your computer
 
