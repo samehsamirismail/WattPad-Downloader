@@ -9,7 +9,7 @@ export const RESEND_SECONDS = 60
 export const FILE_DAYS = 30
 
 // D5 is open, so this is a plain description and not a brand. Change it here once a name is chosen.
-export const PRODUCT_NAME = 'Story to Book'
+export const PRODUCT_NAME = 'Samir Bookstore'
 
 /** What a story and its chapters are called until the writer names them. */
 export const UNTITLED = { en: 'Untitled story', ar: 'قصة بلا عنوان' } as const

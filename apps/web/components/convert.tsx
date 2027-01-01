@@ -9,7 +9,7 @@ import type { Conversion, ConversionRequest, Story } from '@app/shared/schemas'
 import { download } from '@/lib/download'
 import { unwatchConversion, watchConversion } from './conversion-watcher.tsx'
 import { RightsField, type Rights } from './rights.tsx'
-import { Button, ButtonLink, Cover, coverSrc, cx, EmptyState, Name, Notice, Status } from './ui/basic.tsx'
+import { Button, ButtonLink, cx, EmptyState, Name, Notice, Status } from './ui/basic.tsx'
 import { RadioGroup } from './ui/fields.tsx'
 import { Announce, ErrorNotice, When } from './ui/page.tsx'
 import ui from './ui/ui.module.css'
@@ -87,8 +87,6 @@ export function Convert({ story, first }: { story: Story; first: Conversion[] })
       Paste the text of one chapter, or upload a document with several.</EmptyState>
   }
   return (
-    <div className={css.convert}>
-      <div className={css.convertCover}><Cover size="large" title={story.title} author={story.authorName} language={story.language} src={coverSrc(story)} /></div>
       <div className="stack-loose">
         <div className="stack">
           {!story.rights && <RightsField id="rights" value={rights} onChange={(r) => { setRights(r); setProblem({ ...problem, rights: undefined! }) }} error={problem.rights} />}
@@ -110,7 +108,6 @@ export function Convert({ story, first }: { story: Story; first: Conversion[] })
         {query.isError && <ErrorNotice error={query.error} title="We couldn't check your files" onRetry={() => void query.refetch()} />}
         <Files {...{ items, start, storyId: story.id }} />
       </div>
-    </div>
   )
 }
 
