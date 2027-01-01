@@ -25,7 +25,8 @@ const settings: Record<string, unknown> = {
   external_anonymous_users_enabled: false,
   security_manual_linking_enabled: true,
   password_min_length: 15,
-  password_hibp_enabled: true,
+  // Supabase refuses this check on its free plan.
+  ...(process.env.SUPABASE_PLAN !== 'free' && { password_hibp_enabled: true }),
 
   external_email_enabled: true,
   mailer_autoconfirm: false,
@@ -37,9 +38,9 @@ const settings: Record<string, unknown> = {
     [`mailer_templates_${t}_content`, code],
     [`mailer_subjects_${t}`, t === 'recovery' ? 'Your password reset code' : 'Your code'],
   ])),
-  smtp_host: 'smtp.resend.com',
+  smtp_host: process.env.SMTP_HOST || 'smtp.resend.com',
   smtp_port: '465',
-  smtp_user: 'resend',
+  smtp_user: process.env.SMTP_USER || 'resend',
   smtp_pass: need('SMTP_PASSWORD'),
   smtp_admin_email: need('SMTP_FROM'),
   smtp_sender_name: need('SMTP_SENDER_NAME'),

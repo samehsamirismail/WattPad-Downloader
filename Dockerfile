@@ -1,4 +1,4 @@
-# Three images from one file: docker build --target web|worker|ops .
+# Four images from one file: docker build --target web|worker|ops|all .
 FROM node:24-bookworm-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1 CI=1
 RUN npm install --global pnpm@12.31.0
@@ -42,3 +42,12 @@ RUN curl --fail --silent --show-error --location https://github.com/supabase/cli
 USER postgres
 ENTRYPOINT []
 CMD ["backup"]
+
+# Website and worker in one container, for hosts that offer a single small service.
+FROM worker AS all
+USER root
+COPY --from=web /app /site
+COPY apps/ops/start-all /usr/local/bin/
+USER pwuser
+EXPOSE 3000
+CMD ["start-all"]

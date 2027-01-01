@@ -1,10 +1,12 @@
 import 'server-only'
 import { sharedEnv } from './env.ts'
+import { log } from './log.ts'
 
 export interface Mail { to: string; subject: string; text: string }
 
 export async function sendMail({ to, subject, text }: Mail): Promise<void> {
   const env = sharedEnv()
+  if (env.APP_ENV !== 'local' && !env.RESEND_API_KEY) return log({ event: 'error', action: 'mail', code: 'NO_MAIL_SERVICE' })
   const signal = AbortSignal.timeout(10_000)
   // Locally every message lands in Mailpit, at http://127.0.0.1:54324.
   const res = env.APP_ENV === 'local'

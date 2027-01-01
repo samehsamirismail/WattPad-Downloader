@@ -44,7 +44,11 @@ const Worker = Shared.extend({
 function crossChecks(e: z.infer<typeof Shared> & Partial<z.infer<typeof Web>>): string[] {
   const missing: string[] = []
   if (e.APP_ENV !== 'local') {
-    for (const k of ['RESEND_API_KEY', 'MAIL_FROM', 'DATABASE_CA_CERT'] as const) if (!e[k]) missing.push(k)
+    if (!e.DATABASE_CA_CERT) missing.push('DATABASE_CA_CERT')
+    // Staging may run without a mail service. Sign-in codes come from Supabase either way.
+    if (e.APP_ENV === 'production' || e.RESEND_API_KEY || e.MAIL_FROM) {
+      for (const k of ['RESEND_API_KEY', 'MAIL_FROM'] as const) if (!e[k]) missing.push(k)
+    }
     if (e.SMS_PROVIDER === 'test' && e.APP_ENV === 'production') missing.push('SMS_PROVIDER')
     if ('HASH_KEY' in e && !e.CLIENT_IP_HEADER) missing.push('CLIENT_IP_HEADER')
   }
