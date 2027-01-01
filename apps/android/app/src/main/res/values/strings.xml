@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Samir Bookstore</string>
+    <string name="setup_title">Connect to your site</string>
+    <string name="setup_text">Enter the address where Samir Bookstore is running. On your home network it looks like http://192.168.1.20:3000.</string>
+    <string name="address">Site address</string>
+    <string name="open">Open</string>
+    <string name="bad_address">Enter a full address. It must start with https://, unless the site is on your home network.</string>
+    <string name="offline_title">The site did not open</string>
+    <string name="offline_text">Check that your phone is online and that the site is running at %1$s.</string>
+    <string name="retry">Try again</string>
+    <string name="change">Change address</string>
+    <string name="downloading">Saving to Downloads</string>
+    <string name="download_failed">The file could not be saved. Try again.</string>
+    <string name="no_app">No app on this phone can open that.</string>
+</resources>

@@ -19,12 +19,14 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 - EPUB files that pass EPUBCheck, and PDF files in A4 or A5 with page numbers and bookmarks
 - Copyright reports, and admin pages to review them, block stories and suspend users
 
+- An [Android app](apps/android/README.md) that opens the website full screen, picks files from the phone and saves finished books to Downloads
+
 ## What is still open
 
-- The website is not online yet. It runs on your own computer, and the hosting steps in [SETUP.md](SETUP.md) have not been tried with real accounts.
+- The website is not online yet, so the Android app needs the site running on a computer on the same Wi-Fi. It runs on your own computer, and the hosting steps in [SETUP.md](SETUP.md) have not been tried with real accounts.
 - Facebook and Apple sign-in are built but need developer accounts. Facebook was tested against a stand-in, and Apple has not been tested.
 - Text message sign-in needs an SMS provider. On your own computer, test messages arrive in the local mailbox instead.
-- The iPhone and Android apps are not built.
+- The iPhone app is not built.
 - The product name on screen ("Story to Book") and the icon are placeholders. The terms and privacy pages are drafts that need legal review.
 
 ## Screenshots
@@ -97,6 +99,7 @@ To stop, press Ctrl+C and run `pnpm db:stop`. Your data is kept.
 |---|---|
 | `apps/web` | Next.js website and API |
 | `apps/worker` | Reads uploads and makes the EPUB and PDF files |
+| `apps/android` | Android app that shows the website |
 | `apps/ops` | Database migration, nightly backup and restore |
 | `packages/core` | Server code: data access, sign-in, limits, email. Never imported by the browser. |
 | `packages/shared` | Schemas, API client and design values that the browser may use |

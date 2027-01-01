@@ -50,6 +50,16 @@ jobs:
       - run: pnpm test:files
         env: { CHROMIUM_SANDBOX: 'off' } # this runner does not allow it
 
+  android:
+    runs-on: ubuntu-24.04 # comes with the Android SDK
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - run: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease
+        working-directory: apps/android
+        env: { JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64 }
+
   app:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
