@@ -1,4 +1,6 @@
-# WattPad-Downloader
+# Samir Bookstore
+
+<img src="apps/web/public/icon-192.png" alt="App icon: a shop awning over an open book" width="96">
 
 A website for writing stories, publishing them for anyone to read, and downloading them as EPUB or PDF books. Writers can start on an empty page or bring in a story they already have by pasting or uploading it. It works on phones and computers, in English and Arabic.
 
@@ -25,7 +27,7 @@ It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, 
 - Facebook and Apple sign-in are built but need developer accounts. Facebook was tested against a stand-in, and Apple has not been tested.
 - Text message sign-in needs an SMS provider. On your own computer, test messages arrive in the local mailbox instead.
 - The iPhone and Android apps are not built.
-- The product name on screen ("Story to Book") and the icon are placeholders. The terms and privacy pages are drafts that need legal review.
+- The terms and privacy pages are drafts that need legal review.
 
 ## Screenshots
 
