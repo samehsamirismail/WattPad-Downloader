@@ -6,7 +6,7 @@ The app holds no stories and does not work without the website. It needs a conne
 
 ## Install it
 
-1. On the phone, open the [releases page](https://github.com/samehsamirismail/WattPad-Downloader/releases) and download the file that ends in `.apk`.
+1. On the phone, open [samir-bookstore-0.1.0.apk](samir-bookstore-0.1.0.apk) and press the download button.
 2. Open the file. Android asks you to allow installs from your browser, because the app does not come from Google Play.
 3. Open Samir Bookstore and enter the address of your site.
 
@@ -51,5 +51,6 @@ keyPassword=
 
 ## Known gaps
 
+- An earlier build opened the home page on a simulated Android 11 phone. Sign-in, file upload, downloads and real phones have not been tested.
 - Facebook and Apple sign-in open in the browser, so they do not sign you in to the app.
 - Nobody has published it on Google Play.
