@@ -6,13 +6,13 @@ The app holds no stories and does not work without the website. It needs a conne
 
 ## Install it
 
-1. On the phone, open [samir-bookstore-0.1.0.apk](samir-bookstore-0.1.0.apk) and press the download button.
+1. On the phone, open [samir-bookstore-0.2.0.apk](samir-bookstore-0.2.0.apk) and press the download button.
 2. Open the file. Android asks you to allow installs from your browser, because the app does not come from Google Play.
-3. Open Samir Bookstore and enter the address of your site.
+3. Open Samir Bookstore. It opens https://samir-bookstore.onrender.com. If nobody has visited for a while, the first page takes about a minute.
 
-## Use it before the site is online
+## Use it with a site on your own computer
 
-The phone and the computer must be on the same Wi-Fi.
+The APK here always opens the trial site. Empty `siteUrl` in `gradle.properties` and [build the app](#build-it) first. It then asks for an address. The phone and the computer must be on the same Wi-Fi.
 
 1. Set the project up as in [SETUP.md](../../SETUP.md), parts 1 to 3.
 2. Find the computer's address on your network, such as `192.168.1.20`.
@@ -26,9 +26,9 @@ Plain HTTP works only for addresses on a home network. Every other address must 
 
 To change the address later, hold the app's icon and choose "Change address".
 
-## Once the site is online
+## Change the site it opens
 
-Put its address in `gradle.properties` as `siteUrl`, raise `versionCode` and `versionName` in `app/build.gradle`, and build again. The app then opens the site at once and no longer asks for an address.
+Put the address in `gradle.properties` as `siteUrl`, raise `versionCode` and `versionName` in `app/build.gradle`, and build again. The app then opens the site at once and no longer asks for an address.
 
 ## Build it
 
