@@ -1,37 +1,48 @@
-/* The cloth runs on from the header, and the page to write on lies across its lower edge. */
-.band { background: linear-gradient(var(--color-cloth), var(--color-cloth)) no-repeat top / 100% calc(100% - var(--space-8)); color: var(--color-paper); --focus: var(--color-paper); }
-.hero { display: grid; gap: var(--space-5); max-width: calc(var(--width-wide) + 2 * var(--space-4)); margin-inline: auto; padding: var(--space-5) var(--space-4) 0; }
-.intro { display: flex; flex-direction: column; gap: var(--space-4); }
+.band { background: var(--color-cloth); color: var(--color-paper); --focus: var(--color-paper); }
+.hero { display: grid; gap: var(--space-5); max-width: calc(var(--width-wide) + 2 * var(--space-4)); margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-6); }
+.hero > * { min-width: 0; }
+.intro { display: grid; gap: var(--space-3); }
 .intro a { color: inherit; font-weight: 500; }
-.headline { font: var(--text-display-compact); text-wrap: balance; }
-.lead { max-width: 48ch; text-wrap: pretty; }
-.start { min-width: 0; }
-.sections { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-5); }
+.headline { font: var(--text-display-compact); max-width: 20ch; text-wrap: wrap; }
+.lead { display: grid; gap: var(--space-2); max-width: 48ch; }
+.head { font: var(--text-section-compact); max-width: 20ch; }
+.sections { display: flex; flex-direction: column; gap: var(--space-9); padding-block: var(--space-6) var(--space-5); }
 
-.uses { display: grid; gap: var(--space-7); }
-.use { display: grid; gap: var(--space-4); align-items: center; }
-.use p { max-width: 48ch; }
-.picture { background: var(--color-board); padding: var(--space-5); min-width: 0; }
-.paper { background: var(--color-paper); padding: var(--space-4) var(--space-5); }
-.paperTop { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-.paper > p { margin: 0; }
-.file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-4); }
-.paper .file:last-child { border-bottom: 0; }
-.pair { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: center; }
-.pairText { display: flex; flex-direction: column; gap: var(--space-1); }
-.steps { display: grid; gap: var(--space-5); counter-reset: step; }
-.steps li { counter-increment: step; display: grid; align-content: start; grid-template-columns: 32px 1fr; column-gap: var(--space-2); row-gap: var(--space-1); }
-.steps li::before { content: counter(step) '.'; font: var(--text-title-3); }
-.steps p { grid-column: 2; }
-.note { max-width: 65ch; }
+.uses { display: grid; gap: var(--space-4); }
+.use { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); min-width: 0; padding: var(--space-5); background: var(--color-board); border-radius: var(--radius-panel); overflow: clip; }
+.first { background: var(--color-cloth-tint); padding-bottom: 0; }
+.say { display: grid; gap: var(--space-3); max-width: 52ch; }
+.use h3 { font: var(--text-title-2); }
+.paper { background: var(--color-paper); border-radius: var(--radius-overlay) var(--radius-overlay) 0 0; padding: var(--space-5) var(--space-5) var(--space-3); }
+.more { display: none; }
+.paperTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+/* The covers are cut by the edge of the panel, like books in a slipcase. */
+.pair { --cover: calc((100% - 2 * var(--space-4)) / 3); display: flex; gap: var(--space-4); margin-bottom: calc(-1 * var(--space-8)); }
+.files > li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-4); }
+.files > li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.bring { display: grid; gap: var(--space-6); }
+.steps { counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 48px minmax(0, 1fr); row-gap: var(--space-1); padding-block: var(--space-5); border-bottom: var(--border-line); }
+.steps li:first-child { padding-top: 0; }
+.steps li::before { content: counter(step); grid-row: span 2; font: var(--text-section-compact); color: var(--color-cloth); }
+.steps h3 { font: var(--text-title-2); }
+
 @media (min-width: 600px) {
-  .hero { padding: var(--space-7) var(--space-5) 0; max-width: calc(var(--width-wide) + 2 * var(--space-5)); gap: var(--space-6); }
-  .headline { font: var(--text-display); }
-  .pair { grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+  .hero { padding: var(--space-7) var(--space-5); max-width: calc(var(--width-wide) + 2 * var(--space-5)); gap: var(--space-6); }
+  .use { padding: var(--space-6); }
+  .first { padding-bottom: 0; }
+  .paper { padding: var(--space-6) var(--space-6) var(--space-4); }
 }
 @media (min-width: 1024px) {
-  .hero { grid-template-columns: 5fr 7fr; gap: var(--space-7); align-items: start; padding-inline: var(--space-6); max-width: calc(var(--width-wide) + 2 * var(--space-6)); }
-  .use { grid-template-columns: 5fr 7fr; gap: var(--space-7); }
-  .steps { grid-template-columns: repeat(3, 1fr); }
-  .sections { gap: var(--space-9); padding-top: var(--space-7); }
+  .hero { padding-inline: var(--space-6); max-width: calc(var(--width-wide) + 2 * var(--space-6)); }
+  .intro { grid-template-columns: 8fr 4fr; gap: var(--space-6); align-items: end; }
+  .headline { font: var(--text-display); text-wrap: balance; }
+  .head { font: var(--text-section); }
+  .uses { grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: var(--space-5); }
+  .first { grid-row: 1 / 3; }
+  .paper { flex: 1; }
+  .more { display: block; }
+  .bring { grid-template-columns: 5fr 7fr; gap: var(--space-8); }
+  .sections { gap: 128px; padding-block: var(--space-7) var(--space-7); }
 }

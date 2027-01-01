@@ -106,7 +106,7 @@ function CoverField({ story, title, author, language, chosen, onChoose }: {
     <div className="stack-tight" role="group" aria-label="Cover">
       <span className={css.label}>Cover <span className="soft">(optional)</span></span>
       <div className={css.coverField}>
-        <Cover size="medium" title={title || 'Title'} author={author || 'Author'} language={language} src={src} />
+        <Cover storyId={story?.id} size="medium" title={title || 'Title'} author={author || 'Author'} language={language} src={src} />
         <div className="stack-tight">
           <UploadArea label="Choose image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" rules="JPEG or PNG, up to 5 MB" maxBytes={MAX_COVER_BYTES} errors={COVER_ERRORS}
             send={async (file) => {

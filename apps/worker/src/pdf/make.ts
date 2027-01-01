@@ -1,6 +1,6 @@
 import type { ConversionRequest } from '@app/shared/schemas'
 import { BOOK_CSS, bookHtml, escape, FONT_STACK, words, type Book } from '../book.ts'
-import { COVER_CSS, coverBody, dataFonts, titleScale } from '../cover.ts'
+import { COVER_CSS, coverBody, coverColors, dataFonts, titleScale } from '../cover.ts'
 import { withPage } from './browser.ts'
 
 type PdfOptions = Extract<ConversionRequest, { format: 'pdf' }>
@@ -21,14 +21,14 @@ export function pdfHtml(book: Book, options: PdfOptions): string {
 <style>
 ${dataFonts(book)}
 @page { size: ${page.width}mm ${page.height}mm; margin: ${page.margin}mm;
-  @bottom-center { content: counter(page); font: 9pt ${FONT_STACK}; color: #4A5C62; } }
+  @bottom-center { content: counter(page); font: 9pt ${FONT_STACK}; color: #4B566C; } }
 @page bare { margin: 0; @bottom-center { content: none; } }
 @page quiet { @bottom-center { content: none; } }
 html { font-family: ${FONT_STACK}; font-size: ${type[options.size]}pt; line-height: ${type.line}; color: #000; }
 body { margin: 0; overflow-wrap: anywhere; }
 ${BOOK_CSS}
 ${COVER_CSS}
-.cover { page: bare; width: ${page.width}mm; height: ${page.height}mm; --t: ${(page.width * titleScale(book.title)).toFixed(1)}mm; }
+.cover { page: bare; width: ${page.width}mm; height: ${page.height}mm; --t: ${(page.width * titleScale(book.title)).toFixed(1)}mm; ${coverColors(book)} }
 .cover.image { background: #fff; }
 .cover img { width: 100%; height: 100%; object-fit: contain; }
 .title-page { page: quiet; break-before: page; padding-top: 30%; }

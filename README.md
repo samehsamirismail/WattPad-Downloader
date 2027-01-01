@@ -4,16 +4,16 @@ A website for writing stories, publishing them for anyone to read, and downloadi
 
 It does not fetch anything from Wattpad. Wattpad's terms do not allow scraping, so writers bring their own text. This project has no connection to Wattpad.
 
-![Home page with a page to start writing on, and a book cover that shows the title as you type](docs/screenshots/home.png)
+![Home page with an open book to write in: the story title on the left page and the first lines on the right](docs/screenshots/home.png)
 
 ## What works today
 
-- A home page you can write on. The first lines move into a new story once you have an account.
+- A home page with an open book to write in. The first lines move into a new story once you have an account. For an Arabic story the two pages change sides.
 - One press on "Start writing", or on "Write" in the phone's bottom bar, opens an empty page
 - Publishing: the writer puts a story at its own address, where anyone can read it without an account. Later edits stay private until the writer publishes them, and a story can be taken down at any time.
 - A "Read" page that lists published stories, newest first
 - Accounts with email and a password, a list of active sessions, a copy of your data, and account deletion
-- Stories with a cover, up to 200 chapters and 500,000 words
+- Stories with a cover, up to 200 chapters and 500,000 words. A story without a picture gets a plain cover in one of six colors, the same on the website and in the finished file.
 - Chapters by pasting, or from a DOCX, TXT or HTML file that is split into chapters for review
 - An editor that saves by itself, keeps text through a lost connection, and asks what to do when two devices changed the same chapter
 - EPUB files that pass EPUBCheck, and PDF files in A4 or A5 with page numbers and bookmarks
@@ -35,11 +35,11 @@ These show the website running on a local computer with the sample stories from 
 
 | Home page | Published story | Library | Editor |
 |---|---|---|---|
-| <img src="docs/screenshots/home-phone.png" alt="Home page on a phone, with a page to start writing on" width="200"> | <img src="docs/screenshots/read-phone.png" alt="A published story on a phone, with its cover, description and two chapters" width="200"> | <img src="docs/screenshots/library-phone.png" alt="Library on a phone, with a bottom bar for Read, Write, Library and Account" width="200"> | <img src="docs/screenshots/editor-phone.png" alt="Chapter editor on a phone, with formatting buttons and a Saved label" width="200"> |
+| <img src="docs/screenshots/home-phone.png" alt="Home page on a phone, with a title and a first page to write on" width="200"> | <img src="docs/screenshots/read-phone.png" alt="A published story on a phone, with its cover, a Start reading button and the chapter list" width="200"> | <img src="docs/screenshots/library-phone.png" alt="Library on a phone, with two covers in a row and a bottom bar for Read, Write, Library and Account" width="200"> | <img src="docs/screenshots/editor-phone.png" alt="Chapter editor on a phone, with formatting buttons and a Saved label" width="200"> |
 
 ### Library
 
-![Library listing sample stories, three of them published and two with finished files](docs/screenshots/library.png)
+![Library showing sample stories as a shelf of covers, three of them published and two with finished files](docs/screenshots/library.png)
 
 ### Chapters
 

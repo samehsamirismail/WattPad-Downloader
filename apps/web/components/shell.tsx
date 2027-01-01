@@ -12,12 +12,20 @@ import css from './shell.module.css'
 const Tab = ({ href, icon: Icon, children }: { href: string; icon: LucideIcon; children: ReactNode }) =>
   <NavLink href={href}><Icon size={22} strokeWidth={1.75} aria-hidden />{children}</NavLink>
 
+/** The same book and ribbon as icon.svg. */
+const Mark = () => (
+  <svg className={css.mark} viewBox="0 0 32 32" width={28} height={28} aria-hidden>
+    <path className={css.markCloth} d="M8 2h16a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" />
+    <path className={css.markRibbon} d="M16 2h7v15l-3.5-3.5L16 17z" />
+  </svg>
+)
+
 /** On a phone, the links of a signed-in person move to a bar at the bottom, where a thumb reaches them. */
 export function Header({ user, bare }: { user?: CurrentUser | null; bare?: boolean }) {
   return (
     <header className={css.header}>
       <div className={css.headerIn}>
-        <Link className={css.name} href={user && !bare ? '/library' : '/'}>{PRODUCT_NAME}</Link>
+        <Link className={css.name} href={user && !bare ? '/library' : '/'}><Mark />{PRODUCT_NAME}</Link>
         <nav className={cx(css.nav, user && !bare && css.tabbar)} data-tabbar={user && !bare ? '' : undefined} aria-label="Main">
           {bare ? <SignOutButton /> : user ? <>
             {user.role === 'admin' && <Tab href="/admin/reports" icon={ShieldCheck}>Admin</Tab>}
@@ -28,7 +36,7 @@ export function Header({ user, bare }: { user?: CurrentUser | null; bare?: boole
           </> : <>
             <NavLink href="/read">Read</NavLink>
             <NavLink href="/sign-in">Sign in</NavLink>
-            <span className={css.wide}><NavLink href="/sign-up">Create account</NavLink></span>
+            <span className={css.join}><NavLink href="/sign-up">Create account</NavLink></span>
           </>}
         </nav>
       </div>
