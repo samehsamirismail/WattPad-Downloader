@@ -170,6 +170,7 @@ test('one press opens an empty page, and a second press opens the same one', asy
   await page.goto('/library')
   await write.click()
   await page.waitForURL(first)
+  await expect(page.getByRole('textbox', { name: 'Chapter text' })).toBeFocused() // The text loads after the address changes.
   await page.keyboard.type('Something')
   await saved(page)
   await page.goto('/library')
